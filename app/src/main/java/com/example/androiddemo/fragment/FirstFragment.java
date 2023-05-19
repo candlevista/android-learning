@@ -1,4 +1,4 @@
-package com.example.androiddemo;
+package com.example.androiddemo.fragment;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -10,6 +10,10 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.alibaba.android.arouter.launcher.ARouter;
+import com.example.androiddemo.R;
+import com.example.androiddemo.activity.SecondActivity;
+import com.example.androiddemo.constant.PathConstant;
 import com.example.androiddemo.databinding.FragmentFirstBinding;
 
 public class FirstFragment extends Fragment {
@@ -41,9 +45,7 @@ public class FirstFragment extends Fragment {
         binding.tvSecondActivity.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getContext(), SecondActivity.class);
-
-                startActivity(intent);
+                ARouter.getInstance().build(PathConstant.SECOND).navigation();
             }
         });
     }

@@ -1,7 +1,8 @@
-package com.example.androiddemo;
+package com.example.androiddemo.activity;
 
 import android.os.Bundle;
 
+import com.example.androiddemo.R;
 import com.google.android.material.snackbar.Snackbar;
 
 import androidx.appcompat.app.AppCompatActivity;
