@@ -12,6 +12,8 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 public class BaseApplication extends MultiDexApplication {
     @Override
@@ -48,7 +50,9 @@ public class BaseApplication extends MultiDexApplication {
     // 保存Crash日志到文件
     private void saveCrashLog(String log) {
         try {
-            File file = new File(getExternalFilesDir(null), "crash.log");
+            SimpleDateFormat formate = new SimpleDateFormat("yyyy.MM.dd_HH_mm_ss");
+            String today = formate.format(new Date());
+            File file = new File(getExternalFilesDir(null), today+"_crash.log");
             BufferedWriter bw = new BufferedWriter(new FileWriter(file));
             bw.write(log);
             bw.flush();
