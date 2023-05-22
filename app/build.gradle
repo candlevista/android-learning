@@ -20,6 +20,7 @@ android {
                 arguments = [AROUTER_MODULE_NAME: project.getName()]
             }
         }
+        resValue "string", "app_name", "AndroidDemo测试环境"
     }
 
     buildTypes {

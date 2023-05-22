@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:background="#ffffff"
+android:orientation="vertical"
+tools:context=".activity.SecondActivity">
+<ScrollView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="反馈类型"
+                android:textColor="#333333"
+                android:layout_marginLeft="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="15dp"
+                android:textSize="15sp" />
+            <TextView
+                android:id="@+id/tv_fklx_wt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="问题"
+                android:textColor="#000000"
+                android:layout_marginLeft="20dp"
+                android:drawableLeft="@mipmap/select04"
+                android:drawablePadding="5dp"
+                android:textSize="15sp" />
+            <TextView
+                android:id="@+id/tv_fklx_jy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="建议"
+                android:textColor="#000000"
+                android:layout_marginLeft="40dp"
+                android:drawableLeft="@mipmap/select04"
+                android:drawablePadding="5dp"
+                android:textSize="15sp" />
+        </LinearLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:background="#e7e7e7"/>
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="305dp">
+            <TextView
+                android:id="@+id/tv_wzms"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="文字描述"
+                android:textColor="#333333"
+                android:textSize="15sp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                android:layout_marginTop="14dp"
+                android:layout_marginLeft="15dp"/>
+            <EditText
+                android:id="@+id/et_wzms_content"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintLeft_toRightOf="@+id/tv_wzms"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginTop="14dp"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="14dp"
+                android:layout_marginBottom="40dp"
+                android:hint="请用5个字以上描述问题的详细情况，有助于我们快速帮您解决问题"
+                android:gravity="start"
+                android:background="@null"
+                android:textSize="15dp"
+                android:maxLength="200"
+                />
+            <TextView
+                android:id="@+id/tv_wzms_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:textSize="11sp"
+                android:textColor="#9b9b9b"
+                android:text="0/200"
+                android:layout_marginBottom="15dp"
+                android:layout_marginRight="15dp"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginLeft="15dp"
+            android:background="#e7e7e7"/>
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:id="@+id/tv_scfj_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="上传附件"
+                android:textColor="#333333"
+                android:textSize="15sp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                android:layout_marginTop="14dp"
+                android:layout_marginLeft="15dp"/>
+            <TextView
+                android:id="@+id/tv_scfj_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="（0/5）"
+                android:textColor="#333333"
+                android:textSize="15sp"
+                app:layout_constraintTop_toBottomOf="@id/tv_scfj_title"
+                app:layout_constraintLeft_toLeftOf="@id/tv_scfj_title"
+                app:layout_constraintRight_toRightOf="@id/tv_scfj_title"
+                android:layout_marginTop="3dp" />
+            <com.example.androiddemo.view.CusGridView
+                android:id="@+id/gv_scfj_content"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="@id/tv_scfj_title"
+                app:layout_constraintLeft_toRightOf="@id/tv_scfj_title"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="15dp"
+                android:horizontalSpacing="10dp"
+                android:numColumns="auto_fit"
+                android:columnWidth="72dp"
+                android:stretchMode="none"
+                android:verticalSpacing="10dp"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</ScrollView>
+<TextView
+    android:id="@+id/tv_upload"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:drawableLeft="@mipmap/icon_upload"
+    android:text="您也可直接上传乐聊错误日志"
+    android:textSize="13sp"
+    android:textColor="#5D75EE"
+    android:drawablePadding="4dp"
+    android:layout_centerInParent="true"
+    android:layout_alignParentBottom="true"
+    android:layout_marginBottom="20dp"
+    />
+</RelativeLayout>
