@@ -16,9 +16,18 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class BaseApplication extends MultiDexApplication {
+
+    protected static BaseApplication instance;
+
+    public static BaseApplication getInstance() {
+        return instance;
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
+
+        instance = this;
 
         // 设置UncaughtExceptionHandler来捕获异常
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {

@@ -8,4 +8,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="line">#eeeeee</color>
+    <color name="title33">#333333</color>
+    <color name="title99">#999999</color>
+    <color name="tint">#E03236</color>
 </resources>
