@@ -2,7 +2,9 @@ package com.example.androiddemo.entity;
 
 import android.net.Uri;
 
-public class UploadFileEntity {
+import java.io.Serializable;
+
+public class UploadFileEntity implements Serializable {
     public enum FileType {
         UploadFileTypeImage,
         UploadFileTypeVideo,
