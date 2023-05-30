@@ -47,7 +47,7 @@ public class NetworkListAdapter extends RecyclerView.Adapter<NetworkListAdapter.
 
     @Override
     public int getItemCount() {
-        return 0;
+        return mDatas.size();
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {

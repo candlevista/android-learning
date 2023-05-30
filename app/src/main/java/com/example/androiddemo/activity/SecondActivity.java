@@ -34,7 +34,7 @@ public class SecondActivity extends AppCompatActivity {
 
     void initSubviews() {
         tableV = findViewById(R.id.rv_table);
-        String[] array = {"表单", "banana", "cherry"};
+        String[] array = {"表单", "列表", "cherry"};
         List<String> datas = Arrays.asList(array);
         SecondTableAdapter adapter = new SecondTableAdapter(datas, new SecondTableAdapter.ItemClickListener() {
             @Override
@@ -44,6 +44,7 @@ public class SecondActivity extends AppCompatActivity {
                         ARouter.getInstance().build(PathConstant.FORM).navigation();
                         break;
                     default:
+                        ARouter.getInstance().build(PathConstant.LIST).navigation();
                         break;
                 }
                 Toast.makeText(SecondActivity.this, "点击"+position, Toast.LENGTH_SHORT).show();
