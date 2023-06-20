@@ -1,6 +1,7 @@
 package com.example.androiddemo.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Bundle;
@@ -11,6 +12,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.example.androiddemo.R;
+import com.example.androiddemo.adapter.NetworkListAdapter;
 import com.example.androiddemo.constant.PathConstant;
 import com.example.androiddemo.entity.NetworkListEntity;
 import com.scwang.smart.refresh.footer.ClassicsFooter;
@@ -30,18 +32,20 @@ import java.util.Map;
 @Route(path = PathConstant.LIST)
 public class NetworkListActivity extends AppCompatActivity {
 
-    RecyclerView tableView;
+    RecyclerView mTableView;
+    NetworkListAdapter mAdapter;
+    RefreshLayout mRefreshLayout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_network_list);
         initSubviews();
-        initDatas();
+        mRefreshLayout.autoRefresh();
     }
 
     private void initSubviews() {
-        tableView = findViewById(R.id.rv_table);
+        mTableView = findViewById(R.id.rv_table);
         // 刷新
         RefreshLayout refreshLayout = findViewById(R.id.sr_refresh);
         refreshLayout.setRefreshHeader(new ClassicsHeader(this));
@@ -49,15 +53,26 @@ public class NetworkListActivity extends AppCompatActivity {
         refreshLayout.setOnRefreshListener(new OnRefreshListener() {
             @Override
             public void onRefresh(RefreshLayout refreshlayout) {
-                refreshlayout.finishRefresh(2000/*,false*/);//传入false表示刷新失败
+                initDatas();
             }
         });
         refreshLayout.setOnLoadMoreListener(new OnLoadMoreListener() {
             @Override
             public void onLoadMore(RefreshLayout refreshlayout) {
-                refreshlayout.finishLoadMore(2000/*,false*/);//传入false表示加载失败
+                initDatas();
             }
         });
+        mRefreshLayout = refreshLayout;
+
+        // 网格布局：GridLayoutManager
+        LinearLayoutManager manager = new LinearLayoutManager(this);
+        manager.setOrientation(LinearLayoutManager.VERTICAL);//默认
+        mTableView.setLayoutManager(manager);
+        // 当rv大小不随内容多少而变化时，设置该值，避免不必要的调用requestLayout，优化性能
+        mTableView.setHasFixedSize(true);
+
+        mAdapter = new NetworkListAdapter(this);
+        mTableView.setAdapter(mAdapter);
     }
 
     private void initDatas() {
@@ -79,12 +94,15 @@ public class NetworkListActivity extends AppCompatActivity {
                     JSONArray arr = esfs.getJSONArray("data");
                     List<NetworkListEntity> entityList = arr.toJavaList(NetworkListEntity.class);
 
-                    Thread.sleep(2000);
+                    Thread.sleep(1000);
 
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
-
+                            mRefreshLayout.finishRefresh();
+                            mRefreshLayout.finishLoadMore();
+                            mAdapter.setDatas(entityList);
+                            mAdapter.notifyDataSetChanged();
                         }
                     });
                 } catch (Exception e) {

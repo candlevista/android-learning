@@ -14,6 +14,8 @@ import android.view.WindowManager;
 
 import com.example.androiddemo.activity.BaseApplication;
 
+import java.text.DecimalFormat;
+
 
 /**
  * Created by Administrator on 2017/3/22.

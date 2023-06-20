@@ -2,16 +2,22 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="10dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_marginLeft="12dp"
     android:layout_marginBottom="10dp"
-    android:layout_marginRight="12dp">
+    android:layout_marginRight="12dp"
+    android:paddingLeft="10dp"
+    android:paddingTop="10dp"
+    android:paddingRight="10dp"
+    android:paddingBottom="10dp"
+    android:background="@drawable/bg_house_cell">
 
     <ImageView
         android:id="@+id/iv_house_img"
         android:layout_width="109dp"
         android:layout_height="109dp"
-        android:background="@mipmap/default_house_img" />
+        android:src="@mipmap/default_house_img"
+        android:scaleType="fitXY"/>
     <TextView
         android:id="@+id/tv_title"
         android:layout_width="match_parent"
@@ -21,12 +27,14 @@
         android:textSize="14sp"
         android:layout_marginLeft="10dp"
         android:text="世纪春城一期"
+        android:maxLines="2"
+        android:ellipsize="end"
         android:textStyle="bold" />
 
     <LinearLayout
         android:id="@+id/ll_tags"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="19dp"
         android:layout_below="@+id/tv_title"
         android:layout_marginTop="5dp"
         android:layout_marginLeft="10dp"
@@ -60,10 +68,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_toRightOf="@+id/tv_sale_price"
-        android:layout_alignTop="@+id/tv_sale_price"
         android:layout_alignBottom="@+id/tv_sale_price"
+        android:layout_marginLeft="5dp"
+        android:layout_marginBottom="2dp"
         android:gravity="center"
-        android:text="66543元/㎡" />
+        android:text="66543元/㎡"
+        android:textSize="12sp"/>
     <com.google.android.flexbox.FlexboxLayout
         android:id="@+id/fl_feature"
         android:layout_width="match_parent"
@@ -71,5 +81,10 @@
         android:layout_toRightOf="@+id/iv_house_img"
         android:layout_marginLeft="10dp"
         android:layout_below="@+id/tv_sale_price"
-        android:layout_marginTop="6dp" />
+        app:flexDirection="row"
+        app:flexWrap="wrap"
+        app:justifyContent="flex_start"
+        app:alignItems="flex_start"
+        android:layout_marginTop="6dp"
+        android:paddingBottom="-5dp"/>
 </RelativeLayout>
