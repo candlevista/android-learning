@@ -73,6 +73,8 @@ public class NetworkListActivity extends AppCompatActivity {
 
         mAdapter = new NetworkListAdapter(this);
         mTableView.setAdapter(mAdapter);
+
+
     }
 
     private void initDatas() {

@@ -1,4 +1,11 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
+// Gradle7.1.0版本做的更新导致的buildscript不见了，手动加上，注意buildscript闭包需要放在plugins闭包前面
+buildscript {
+    dependencies {
+        classpath 'org.greenrobot:greendao-gradle-plugin:3.3.1' // add plugin
+    }
+}
+
 plugins {
     id 'com.android.application' version '8.0.2' apply false
     id 'com.android.library' version '8.0.2' apply false
