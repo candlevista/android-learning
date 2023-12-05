@@ -1,11 +1,14 @@
 package com.example.androiddemo.entity;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import org.greenrobot.greendao.annotation.Entity;
 import org.greenrobot.greendao.annotation.Id;
 import org.greenrobot.greendao.annotation.Generated;
 
 @Entity
-public class StationEntity {
+public class StationEntity implements Parcelable {
     @Id
     private Long id;// 3,
 
@@ -30,6 +33,49 @@ public class StationEntity {
     @Generated(hash = 1480181119)
     public StationEntity() {
     }
+
+    protected StationEntity(Parcel in) {
+        if (in.readByte() == 0) {
+            id = null;
+        } else {
+            id = in.readLong();
+        }
+        name = in.readString();
+        railId = in.readLong();
+        lng = in.readString();
+        lat = in.readString();
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        if (id == null) {
+            dest.writeByte((byte) 0);
+        } else {
+            dest.writeByte((byte) 1);
+            dest.writeLong(id);
+        }
+        dest.writeString(name);
+        dest.writeLong(railId);
+        dest.writeString(lng);
+        dest.writeString(lat);
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    public static final Creator<StationEntity> CREATOR = new Creator<StationEntity>() {
+        @Override
+        public StationEntity createFromParcel(Parcel in) {
+            return new StationEntity(in);
+        }
+
+        @Override
+        public StationEntity[] newArray(int size) {
+            return new StationEntity[size];
+        }
+    };
 
     public Long getId() {
         return this.id;

@@ -1,5 +1,6 @@
 package com.example.androiddemo.activity;
 
+import android.database.sqlite.SQLiteDatabase;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -9,6 +10,10 @@ import com.alibaba.android.arouter.launcher.ARouter;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.example.androiddemo.BuildConfig;
+import com.example.androiddemo.entity.DaoMaster;
+import com.example.androiddemo.entity.DaoSession;
+import com.example.androiddemo.entity.SubwayEntity;
+import com.example.androiddemo.entity.SubwayEntityDao;
 import com.zhy.http.okhttp.OkHttpUtils;
 import com.zhy.http.okhttp.callback.StringCallback;
 
@@ -18,6 +23,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.Call;
@@ -57,6 +63,7 @@ public class BaseApplication extends MultiDexApplication {
             }
         });
         initConfig();
+        initDataBase();
         fetchRailRequest();
     }
 
@@ -77,6 +84,19 @@ public class BaseApplication extends MultiDexApplication {
         OkHttpUtils.initClient(okHttpClient);
     }
 
+    private void initDataBase() {
+        DaoMaster.DevOpenHelper helper = new DaoMaster.DevOpenHelper(this, "aserbao.db");
+        SQLiteDatabase db = helper.getWritableDatabase();
+        DaoMaster daoMaster = new DaoMaster(db);
+        daoSession = daoMaster.newSession();
+    }
+
+    private DaoSession daoSession;
+
+    public DaoSession getDaoSession() {
+        return daoSession;
+    }
+
     private void fetchRailRequest() {
         OkHttpUtils.get().url("https://imgcloud.leyoujia.com/fangyuan-subway-source.json").build().execute(new StringCallback() {
             @Override
@@ -86,8 +106,10 @@ public class BaseApplication extends MultiDexApplication {
 
             @Override
             public void onResponse(String response, int id) {
-                JSONArray arry = JSON.parseArray(response);
-
+                List<SubwayEntity> array = JSON.parseArray(response, SubwayEntity.class);
+                Log.d("d", "da");
+//                SubwayEntityDao dao = getDaoSession().getSubwayEntityDao();
+//                dao.insertOrReplaceInTx(array);
             }
         });
     }
