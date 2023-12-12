@@ -1,5 +1,6 @@
 package com.example.androiddemo.activity;
 
+import android.content.Intent;
 import android.database.sqlite.SQLiteDatabase;
 import android.util.Log;
 
@@ -14,6 +15,8 @@ import com.example.androiddemo.entity.DaoMaster;
 import com.example.androiddemo.entity.DaoSession;
 import com.example.androiddemo.entity.SubwayEntity;
 import com.example.androiddemo.entity.SubwayEntityDao;
+import com.example.androiddemo.service.DatabaseService;
+import com.example.androiddemo.util.CommonUtil;
 import com.zhy.http.okhttp.OkHttpUtils;
 import com.zhy.http.okhttp.callback.StringCallback;
 
@@ -64,7 +67,7 @@ public class BaseApplication extends MultiDexApplication {
         });
         initConfig();
         initDataBase();
-        fetchRailRequest();
+        loadingDataToDB();
     }
 
     private void initConfig() {
@@ -91,27 +94,17 @@ public class BaseApplication extends MultiDexApplication {
         daoSession = daoMaster.newSession();
     }
 
+    private void loadingDataToDB() {
+        if (!CommonUtil.isServiceWork(getApplicationContext(), ".service.DatabaseService")) {
+            Intent intent = new Intent(getApplicationContext(), DatabaseService.class);
+            startService(intent);
+        }
+    }
+
     private DaoSession daoSession;
 
     public DaoSession getDaoSession() {
         return daoSession;
-    }
-
-    private void fetchRailRequest() {
-        OkHttpUtils.get().url("https://imgcloud.leyoujia.com/fangyuan-subway-source.json").build().execute(new StringCallback() {
-            @Override
-            public void onError(Call call, Exception e, int id) {
-
-            }
-
-            @Override
-            public void onResponse(String response, int id) {
-                List<SubwayEntity> array = JSON.parseArray(response, SubwayEntity.class);
-                Log.d("d", "da");
-//                SubwayEntityDao dao = getDaoSession().getSubwayEntityDao();
-//                dao.insertOrReplaceInTx(array);
-            }
-        });
     }
 
     // 保存Crash日志到文件
