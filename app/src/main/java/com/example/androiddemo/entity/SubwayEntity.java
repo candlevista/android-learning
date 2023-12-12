@@ -74,6 +74,14 @@ public class SubwayEntity implements Parcelable {
         this.name = name;
     }
 
+    public List<StationEntity> getStation() {
+        return station;
+    }
+
+    public void setStation(List<StationEntity> station) {
+        this.station = station;
+    }
+
     @Override
     public int describeContents() {
         return 0;
