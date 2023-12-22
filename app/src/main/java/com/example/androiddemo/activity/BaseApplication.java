@@ -95,7 +95,7 @@ public class BaseApplication extends MultiDexApplication {
     }
 
     private void loadingDataToDB() {
-        if (!CommonUtil.isServiceWork(getApplicationContext(), ".service.DatabaseService")) {
+        if (!CommonUtil.isServiceWork(getApplicationContext(), "com.example.androiddemo.service.DatabaseService")) {
             Intent intent = new Intent(getApplicationContext(), DatabaseService.class);
             startService(intent);
         }

@@ -22,11 +22,15 @@ import android.widget.TextView;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import androidx.databinding.ViewDataBinding;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
+import com.donkingliang.groupedadapter.adapter.GroupedRecyclerViewAdapter;
+import com.donkingliang.groupedadapter.holder.BaseViewHolder;
 import com.example.androiddemo.R;
+import com.example.androiddemo.databinding.ItemNetworkListBinding;
 import com.example.androiddemo.entity.NetworkListEntity;
 import com.example.androiddemo.util.CommonUtil;
 import com.example.androiddemo.util.DensityUtil;
@@ -37,13 +41,19 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class NetworkListAdapter extends RecyclerView.Adapter<NetworkListAdapter.ViewHolder> {
+public class NetworkListAdapter extends GroupedRecyclerViewAdapter {
 
     private List<NetworkListEntity> mDatas;
     private Context mContext;
 
+    RequestOptions requestOptions = new RequestOptions()
+            .placeholder(R.mipmap.default_house_img)
+            .error(R.mipmap.default_house_img)
+            .centerCrop()
+            .fitCenter();
+
     public NetworkListAdapter(Context context) {
-        super();
+        super(context);
         mContext = context;
         mDatas = new ArrayList<>();
     }
@@ -52,158 +62,187 @@ public class NetworkListAdapter extends RecyclerView.Adapter<NetworkListAdapter.
         this.mDatas = datas;
     }
 
-    @NonNull
     @Override
-    public NetworkListAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(mContext).inflate(R.layout.item_network_list, parent, false);
-        ViewHolder holder = new ViewHolder(view);
-        return holder;
+    public int getGroupCount() {
+        return 1;
     }
 
     @Override
-    public void onBindViewHolder(@NonNull NetworkListAdapter.ViewHolder holder, int position) {
-        NetworkListEntity entity = mDatas.get(position);
-        holder.setEntity(entity, mContext);
-    }
-
-    @Override
-    public int getItemCount() {
+    public int getChildrenCount(int groupPosition) {
         return mDatas.size();
     }
 
-    static class ViewHolder extends RecyclerView.ViewHolder {
+    @Override
+    public boolean hasHeader(int groupPosition) {
+        return false;
+    }
 
-        ImageView mHouseImgV;
-        TextView mTitleV;
-        LinearLayout mTagLayout;
-        TextView mInfoV;
-        TextView mSalePriceV;
-        TextView mRentPriceV;
-        FlexboxLayout mFeatureLayout;
-        RequestOptions requestOptions = new RequestOptions()
-                .placeholder(R.mipmap.default_house_img)
-                .error(R.mipmap.default_house_img)
-                .centerCrop()
-                .fitCenter();
+    @Override
+    public boolean hasFooter(int groupPosition) {
+        return false;
+    }
 
-        public ViewHolder(@NonNull View itemView) {
-            super(itemView);
-            mHouseImgV = itemView.findViewById(R.id.iv_house_img);
-            mTitleV = itemView.findViewById(R.id.tv_title);
-            mTagLayout = itemView.findViewById(R.id.ll_tags);
-            mInfoV = itemView.findViewById(R.id.tv_info);
-            mSalePriceV = itemView.findViewById(R.id.tv_sale_price);
-            mRentPriceV = itemView.findViewById(R.id.tv_rent_price);
-            mFeatureLayout = itemView.findViewById(R.id.fl_feature);
+    @Override
+    public int getHeaderViewType(int groupPosition) {
+        return super.getHeaderViewType(groupPosition);
+    }
+
+    @Override
+    public int getHeaderLayout(int viewType) {
+        return 0;
+    }
+
+    @Override
+    public int getFooterViewType(int groupPosition) {
+        return super.getFooterViewType(groupPosition);
+    }
+
+    @Override
+    public int getFooterLayout(int viewType) {
+        return 0;
+    }
+
+    @Override
+    public int getChildViewType(int groupPosition, int childPosition) {
+        return super.getChildViewType(groupPosition, childPosition);
+    }
+
+    @Override
+    public int getChildLayout(int viewType) {
+        return R.layout.item_network_list;
+    }
+
+    @Override
+    public void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition) {
+
+    }
+
+    @Override
+    public void onBindFooterViewHolder(BaseViewHolder holder, int groupPosition) {
+
+    }
+
+    @Override
+    public void onBindChildViewHolder(BaseViewHolder holder, int groupPosition, int childPosition) {
+        NetworkListEntity model = mDatas.get(childPosition);
+        // 给view填充数据实现方式一：绑定数据源，数据加工放到数据源那（ps：getBinding返回null，原因不知道）
+//        ItemNetworkListBinding binding = holder.getBinding();
+//        binding.setEntity(model);
+
+        // 实现方式二：在adapter做数据加工
+        ImageView mHouseImgV = holder.get(R.id.iv_house_img);
+        TextView mTitleV = holder.get(R.id.tv_title);
+        LinearLayout mTagLayout = holder.get(R.id.ll_tags);
+        TextView mInfoV = holder.get(R.id.tv_info);
+        TextView mSalePriceV = holder.get(R.id.tv_sale_price);
+        TextView mRentPriceV = holder.get(R.id.tv_rent_price);
+        FlexboxLayout mFeatureLayout = holder.get(R.id.fl_feature);
+
+        Glide.with(mContext).load(model.imageUrl).apply(requestOptions).into(mHouseImgV);
+        mTitleV.setText(model.title);
+
+        List<String> infos = new ArrayList<>();
+        if (model.room > 0 || model.parlor > 0) {
+            String str = model.room + "室" + model.parlor + "厅";
+            infos.add(str);
         }
-
-        public void setEntity(NetworkListEntity model, Context context) {
-            Glide.with(context).load(model.imageUrl).apply(requestOptions).into(mHouseImgV);
-            mTitleV.setText(model.title);
-
-            List<String> infos = new ArrayList<>();
-            if (model.room > 0 || model.parlor > 0) {
-                String str = model.room + "室" + model.parlor + "厅";
-                infos.add(str);
-            }
-            if (model.buildingArea > 0) {
-                String str = CommonUtil.formantDot(model.buildingArea) + "㎡";
-                infos.add(str);
-            }
-            if (!TextUtils.isEmpty(model.orientation)) {
-                infos.add(model.orientation);
-            }
-            if (!TextUtils.isEmpty(model.comName)) {
-                infos.add(model.comName);
-            }
-            // 标签
-            mTagLayout.removeAllViews();
-            for (int i = 0; i < infos.size(); i++) {
-                String ele = infos.get(i);
-                TextView tv = new TextView(context);
-                tv.setText(ele);
-                tv.setTextColor(ContextCompat.getColor(context, R.color.title33));
+        if (model.buildingArea > 0) {
+            String str = CommonUtil.formantDot(model.buildingArea) + "㎡";
+            infos.add(str);
+        }
+        if (!TextUtils.isEmpty(model.orientation)) {
+            infos.add(model.orientation);
+        }
+        if (!TextUtils.isEmpty(model.comName)) {
+            infos.add(model.comName);
+        }
+        // 标签
+        mTagLayout.removeAllViews();
+        for (int i = 0; i < infos.size(); i++) {
+            String ele = infos.get(i);
+            TextView tv = new TextView(mContext);
+            tv.setText(ele);
+            tv.setTextColor(ContextCompat.getColor(mContext, R.color.title33));
 //                tv.setTextColor(Color.parseColor("#333333"));
-                tv.setTextSize(12);
-                tv.setGravity(Gravity.CENTER);
-                tv.setLayoutParams(new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.WRAP_CONTENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                ));
-                tv.setSingleLine();
-                tv.setEllipsize(TextUtils.TruncateAt.valueOf("END"));
-                mTagLayout.addView(tv);
+            tv.setTextSize(12);
+            tv.setGravity(Gravity.CENTER);
+            tv.setLayoutParams(new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            ));
+            tv.setSingleLine();
+            tv.setEllipsize(TextUtils.TruncateAt.valueOf("END"));
+            mTagLayout.addView(tv);
 
-                if (i != infos.size() - 1) {
-                    View line = new View(context);
-                    line.setBackgroundColor(Color.parseColor("#d4d4d4"));
-                    LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                            1,
-                            LinearLayout.LayoutParams.MATCH_PARENT
-                    );
-                    params.setMargins(
-                            DensityUtil.dip2px(3),
-                            DensityUtil.dip2px(6),
-                            DensityUtil.dip2px(3),
-                            DensityUtil.dip2px(6)
-                    );
-                    line.setLayoutParams(params);
-                    mTagLayout.addView(line);
-                }
+            if (i != infos.size() - 1) {
+                View line = new View(mContext);
+                line.setBackgroundColor(Color.parseColor("#d4d4d4"));
+                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                        1,
+                        LinearLayout.LayoutParams.MATCH_PARENT
+                );
+                params.setMargins(
+                        DensityUtil.dip2px(3),
+                        DensityUtil.dip2px(6),
+                        DensityUtil.dip2px(3),
+                        DensityUtil.dip2px(6)
+                );
+                line.setLayoutParams(params);
+                mTagLayout.addView(line);
             }
-            if (!TextUtils.isEmpty(model.nearbyTraffic)) {
-                mInfoV.setVisibility(View.VISIBLE);
-                mInfoV.setText(model.nearbyTraffic);
+        }
+        if (!TextUtils.isEmpty(model.nearbyTraffic)) {
+            mInfoV.setVisibility(View.VISIBLE);
+            mInfoV.setText(model.nearbyTraffic);
+        } else {
+            mInfoV.setVisibility(View.GONE);
+        }
+        // 售价
+        SpannableString preStr = CommonUtil.attrStr("挂牌价", ContextCompat.getColor(mContext, R.color.tint), 11, Typeface.NORMAL);
+        SpannableString priceStr = CommonUtil.attrStr(CommonUtil.formantDot(model.salePrice), ContextCompat.getColor(mContext, R.color.tint), 18, Typeface.NORMAL);
+        SpannableString unitStr = CommonUtil.attrStr("万", ContextCompat.getColor(mContext, R.color.tint), 11, Typeface.NORMAL);
+
+        SpannableStringBuilder builder = new SpannableStringBuilder();
+        builder.append(preStr);
+        builder.append(priceStr);
+        builder.append(unitStr);
+        mSalePriceV.setText(builder);
+        // 租价
+        mRentPriceV.setText(model.saleUnitPrice + "元/㎡");
+        // 底部标签
+        mFeatureLayout.removeAllViews();
+        List<String> features = new ArrayList<>();
+        features.add("精选好房");
+        if (!TextUtils.isEmpty(model.tags)) {
+            String[] tags = model.tags.split("@");
+            Collections.addAll(features, tags);
+            Collections.addAll(features, tags);
+            Collections.addAll(features, tags);
+        }
+        for (String ele : features) {
+            TextView tv = new TextView(mContext);
+            tv.setText(ele);
+            tv.setPadding(
+                    DensityUtil.dip2px(5),
+                    DensityUtil.dip2px(0.5f),
+                    DensityUtil.dip2px(5),
+                    DensityUtil.dip2px(0.5f)
+            );
+            tv.setTextSize(10);
+            if (ele == "精选好房") {
+                tv.setTextColor(Color.WHITE);
+                tv.setBackground(mContext.getResources().getDrawable(R.drawable.bg_tag_bmhf));
             } else {
-                mInfoV.setVisibility(View.GONE);
+                tv.setTextColor(Color.parseColor("#999999"));
+                tv.setBackground(mContext.getResources().getDrawable(R.drawable.bg_tag_normal));
             }
-            // 售价
-            SpannableString preStr = CommonUtil.attrStr("挂牌价", ContextCompat.getColor(context, R.color.tint), 11, Typeface.NORMAL);
-            SpannableString priceStr = CommonUtil.attrStr(CommonUtil.formantDot(model.salePrice), ContextCompat.getColor(context, R.color.tint), 18, Typeface.NORMAL);
-            SpannableString unitStr = CommonUtil.attrStr("万", ContextCompat.getColor(context, R.color.tint), 11, Typeface.NORMAL);
-
-            SpannableStringBuilder builder = new SpannableStringBuilder();
-            builder.append(preStr);
-            builder.append(priceStr);
-            builder.append(unitStr);
-            mSalePriceV.setText(builder);
-            // 租价
-            mRentPriceV.setText(model.saleUnitPrice + "元/㎡");
-            // 底部标签
-            mFeatureLayout.removeAllViews();
-            List<String> features = new ArrayList<>();
-            features.add("精选好房");
-            if (!TextUtils.isEmpty(model.tags)) {
-                String[] tags = model.tags.split("@");
-                Collections.addAll(features, tags);
-                Collections.addAll(features, tags);
-                Collections.addAll(features, tags);
-            }
-            for (String ele : features) {
-                TextView tv = new TextView(context);
-                tv.setText(ele);
-                tv.setPadding(
-                        DensityUtil.dip2px(5),
-                        DensityUtil.dip2px(0.5f),
-                        DensityUtil.dip2px(5),
-                        DensityUtil.dip2px(0.5f)
-                );
-                tv.setTextSize(10);
-                if (ele == "精选好房") {
-                    tv.setTextColor(Color.WHITE);
-                    tv.setBackground(context.getResources().getDrawable(R.drawable.bg_tag_bmhf));
-                } else {
-                    tv.setTextColor(Color.parseColor("#999999"));
-                    tv.setBackground(context.getResources().getDrawable(R.drawable.bg_tag_normal));
-                }
-                FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        DensityUtil.dip2px(15)
-                );
-                params.setMargins(0,0,DensityUtil.dip2px(5), DensityUtil.dip2px(5));
-                tv.setLayoutParams(params);
-                mFeatureLayout.addView(tv);
-            }
+            FlexboxLayout.LayoutParams params = new FlexboxLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    DensityUtil.dip2px(15)
+            );
+            params.setMargins(0,0,DensityUtil.dip2px(5), DensityUtil.dip2px(5));
+            tv.setLayoutParams(params);
+            mFeatureLayout.addView(tv);
         }
     }
 }

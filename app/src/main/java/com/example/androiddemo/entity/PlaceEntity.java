@@ -11,7 +11,7 @@ import org.greenrobot.greendao.annotation.Id;
 public class PlaceEntity implements Parcelable {
     private boolean status;
 
-    private Integer updateDate;
+    private String updateDate;
 
     private Integer ordering;
 
@@ -25,13 +25,73 @@ public class PlaceEntity implements Parcelable {
 
     private String parentCode;
 
+    public boolean isStatus() {
+        return status;
+    }
+
+    public void setStatus(boolean status) {
+        this.status = status;
+    }
+
+    public String getUpdateDate() {
+        return updateDate;
+    }
+
+    public void setUpdateDate(String updateDate) {
+        this.updateDate = updateDate;
+    }
+
+    public Integer getOrdering() {
+        return ordering;
+    }
+
+    public void setOrdering(Integer ordering) {
+        this.ordering = ordering;
+    }
+
+    public Integer getDeeps() {
+        return deeps;
+    }
+
+    public void setDeeps(Integer deeps) {
+        this.deeps = deeps;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public String getNameSpell() {
+        return nameSpell;
+    }
+
+    public void setNameSpell(String nameSpell) {
+        this.nameSpell = nameSpell;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getParentCode() {
+        return parentCode;
+    }
+
+    public void setParentCode(String parentCode) {
+        this.parentCode = parentCode;
+    }
+
     protected PlaceEntity(Parcel in) {
         status = in.readByte() != 0;
-        if (in.readByte() == 0) {
-            updateDate = null;
-        } else {
-            updateDate = in.readInt();
-        }
+        updateDate = in.readString();
         if (in.readByte() == 0) {
             ordering = null;
         } else {
@@ -48,8 +108,8 @@ public class PlaceEntity implements Parcelable {
         parentCode = in.readString();
     }
 
-    @Generated(hash = 2137629427)
-    public PlaceEntity(boolean status, Integer updateDate, Integer ordering,
+    @Generated(hash = 1879316395)
+    public PlaceEntity(boolean status, String updateDate, Integer ordering,
             Integer deeps, String code, String nameSpell, String name,
             String parentCode) {
         this.status = status;
@@ -69,12 +129,7 @@ public class PlaceEntity implements Parcelable {
     @Override
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeByte((byte) (status ? 1 : 0));
-        if (updateDate == null) {
-            dest.writeByte((byte) 0);
-        } else {
-            dest.writeByte((byte) 1);
-            dest.writeInt(updateDate);
-        }
+        dest.writeString(updateDate);
         if (ordering == null) {
             dest.writeByte((byte) 0);
         } else {
@@ -100,66 +155,6 @@ public class PlaceEntity implements Parcelable {
 
     public boolean getStatus() {
         return this.status;
-    }
-
-    public void setStatus(boolean status) {
-        this.status = status;
-    }
-
-    public Integer getUpdateDate() {
-        return this.updateDate;
-    }
-
-    public void setUpdateDate(Integer updateDate) {
-        this.updateDate = updateDate;
-    }
-
-    public Integer getOrdering() {
-        return this.ordering;
-    }
-
-    public void setOrdering(Integer ordering) {
-        this.ordering = ordering;
-    }
-
-    public Integer getDeeps() {
-        return this.deeps;
-    }
-
-    public void setDeeps(Integer deeps) {
-        this.deeps = deeps;
-    }
-
-    public String getCode() {
-        return this.code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
-
-    public String getNameSpell() {
-        return this.nameSpell;
-    }
-
-    public void setNameSpell(String nameSpell) {
-        this.nameSpell = nameSpell;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getParentCode() {
-        return this.parentCode;
-    }
-
-    public void setParentCode(String parentCode) {
-        this.parentCode = parentCode;
     }
 
     public static final Creator<PlaceEntity> CREATOR = new Creator<PlaceEntity>() {

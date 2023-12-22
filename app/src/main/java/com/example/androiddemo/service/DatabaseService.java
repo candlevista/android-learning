@@ -9,7 +9,9 @@ import androidx.annotation.Nullable;
 import androidx.core.app.JobIntentService;
 
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson.JSONPObject;
 import com.example.androiddemo.activity.BaseApplication;
 import com.example.androiddemo.entity.PlaceEntity;
 import com.example.androiddemo.entity.PlaceEntityDao;
@@ -42,7 +44,7 @@ public class DatabaseService extends JobIntentService {
 
     private void fetchPlaceRequest(int startId) {
         try {
-            InputStream inputStream = getAssets().open("house_list.json");
+            InputStream inputStream = getAssets().open("city.json");
             BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
             String line;
             StringBuilder builder = new StringBuilder();
@@ -53,7 +55,7 @@ public class DatabaseService extends JobIntentService {
             List<PlaceEntity> placeEntityList = JSON.parseArray(jsonStr, PlaceEntity.class);
             PlaceEntityDao placeEntityDao = BaseApplication.getInstance().getDaoSession().getPlaceEntityDao();
             placeEntityDao.insertOrReplaceInTx(placeEntityList);
-        } catch (IOException e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
         fetchRailRequest(startId);

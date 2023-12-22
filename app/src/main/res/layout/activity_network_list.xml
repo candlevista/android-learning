@@ -5,18 +5,27 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".activity.NetworkListActivity">
+
     <com.scwang.smart.refresh.layout.SmartRefreshLayout
         android:id="@+id/sr_refresh"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
+
         <com.scwang.smart.refresh.header.ClassicsHeader
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_table"
+
+        <com.donkingliang.groupedadapter.widget.StickyHeaderLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/bg_rv_list"/>
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_table"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_rv_list" />
+        </com.donkingliang.groupedadapter.widget.StickyHeaderLayout>
+
         <com.scwang.smart.refresh.footer.ClassicsFooter
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />

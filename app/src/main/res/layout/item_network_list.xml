@@ -1,90 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_marginLeft="12dp"
-    android:layout_marginBottom="10dp"
-    android:layout_marginRight="12dp"
-    android:paddingLeft="10dp"
-    android:paddingTop="10dp"
-    android:paddingRight="10dp"
-    android:paddingBottom="10dp"
-    android:background="@drawable/bg_house_cell">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ImageView
-        android:id="@+id/iv_house_img"
-        android:layout_width="109dp"
-        android:layout_height="109dp"
-        android:src="@mipmap/default_house_img"
-        android:scaleType="fitXY"/>
-    <TextView
-        android:id="@+id/tv_title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_toRightOf="@+id/iv_house_img"
-        android:textColor="@color/title33"
-        android:textSize="14sp"
-        android:layout_marginLeft="10dp"
-        android:text="世纪春城一期"
-        android:maxLines="2"
-        android:ellipsize="end"
-        android:textStyle="bold" />
+    <data>
+        <variable
+            name="entity"
+            type="com.example.androiddemo.entity.NetworkListEntity" />
+    </data>
 
-    <LinearLayout
-        android:id="@+id/ll_tags"
+    <RelativeLayout
+        android:background="@drawable/bg_house_cell"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
         android:layout_width="match_parent"
-        android:layout_height="19dp"
-        android:layout_below="@+id/tv_title"
-        android:layout_marginTop="5dp"
-        android:layout_marginLeft="10dp"
-        android:layout_toRightOf="@+id/iv_house_img"
-        android:orientation="horizontal" />
+        android:paddingBottom="10dp"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:paddingTop="10dp">
 
-    <TextView
-        android:id="@+id/tv_info"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/ll_tags"
-        android:layout_marginLeft="10dp"
-        android:layout_marginTop="5dp"
-        android:layout_toRightOf="@+id/iv_house_img"
-        android:text="参考总价:317.23万，高于参考价:93万"
-        android:textColor="@color/title99"
-        android:textSize="12sp" />
-    <TextView
-        android:id="@+id/tv_sale_price"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:layout_marginLeft="10dp"
-        android:layout_toRightOf="@+id/iv_house_img"
-        android:layout_below="@+id/tv_info"
-        android:textColor="@color/tint"
-        android:text="1999万"
-        android:textSize="18sp" />
-    <TextView
-        android:id="@+id/tv_rent_price"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_toRightOf="@+id/tv_sale_price"
-        android:layout_alignBottom="@+id/tv_sale_price"
-        android:layout_marginLeft="5dp"
-        android:layout_marginBottom="2dp"
-        android:gravity="center"
-        android:text="66543元/㎡"
-        android:textSize="12sp"/>
-    <com.google.android.flexbox.FlexboxLayout
-        android:id="@+id/fl_feature"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_toRightOf="@+id/iv_house_img"
-        android:layout_marginLeft="10dp"
-        android:layout_below="@+id/tv_sale_price"
-        app:flexDirection="row"
-        app:flexWrap="wrap"
-        app:justifyContent="flex_start"
-        app:alignItems="flex_start"
-        android:layout_marginTop="6dp"
-        android:paddingBottom="-5dp"/>
-</RelativeLayout>
+        <ImageView
+            android:id="@+id/iv_house_img"
+            android:layout_height="109dp"
+            android:layout_width="109dp"
+            android:scaleType="fitXY"
+            android:src="@mipmap/default_house_img" />
+
+        <TextView
+            android:ellipsize="end"
+            android:id="@+id/tv_title"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_toRightOf="@+id/iv_house_img"
+            android:layout_width="match_parent"
+            android:maxLines="2"
+            android:text="世纪春城一期"
+            android:textColor="@color/title33"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/ll_tags"
+            android:layout_below="@+id/tv_title"
+            android:layout_height="19dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:layout_toRightOf="@+id/iv_house_img"
+            android:layout_width="match_parent"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:id="@+id/tv_info"
+            android:layout_below="@+id/ll_tags"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="5dp"
+            android:layout_toRightOf="@+id/iv_house_img"
+            android:layout_width="match_parent"
+            android:text="参考总价:317.23万，高于参考价:93万"
+            android:textColor="@color/title99"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tv_sale_price"
+            android:layout_below="@+id/tv_info"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="2dp"
+            android:layout_toRightOf="@+id/iv_house_img"
+            android:layout_width="wrap_content"
+            android:text="1999万"
+            android:textColor="@color/tint"
+            android:textSize="18sp" />
+
+        <TextView
+            android:gravity="center"
+            android:id="@+id/tv_rent_price"
+            android:layout_alignBottom="@+id/tv_sale_price"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="2dp"
+            android:layout_marginLeft="5dp"
+            android:layout_toRightOf="@+id/tv_sale_price"
+            android:layout_width="wrap_content"
+            android:text="66543元/㎡"
+            android:textSize="12sp" />
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:id="@+id/fl_feature"
+            android:layout_below="@+id/tv_sale_price"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="6dp"
+            android:layout_toRightOf="@+id/iv_house_img"
+            android:layout_width="match_parent"
+            android:paddingBottom="-5dp"
+            app:alignItems="flex_start"
+            app:flexDirection="row"
+            app:flexWrap="wrap"
+            app:justifyContent="flex_start" />
+    </RelativeLayout>
+</layout>
