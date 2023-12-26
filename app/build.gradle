@@ -79,4 +79,6 @@ dependencies {
     implementation 'org.greenrobot:greendao:3.3.0'
     // 吸顶分组RecyclerView
     implementation 'com.github.donkingliang:GroupedRecyclerViewAdapter:2.4.3'
+    // 轮播控件
+    implementation 'com.github.xiaohaibin:XBanner:androidx_v1.2.6'
 }
