@@ -49,6 +49,9 @@ public class NetworkListAdapter extends GroupedRecyclerViewAdapter {
     public static int BANNERVIEWID = 0x214;
     private List<NetworkListEntity> mDatas;
     private Context mContext;
+    private QuickSelectAdapter mQuickAdapter;
+    private BannerPriceAdapter mPriceAdapter;
+    private BannerHouseAdapter mHouseAdapter;
 
     RequestOptions requestOptions = new RequestOptions()
             .placeholder(R.mipmap.default_house_img)
@@ -60,6 +63,9 @@ public class NetworkListAdapter extends GroupedRecyclerViewAdapter {
         super(context);
         mContext = context;
         mDatas = new ArrayList<>();
+        mQuickAdapter = new QuickSelectAdapter(mContext);
+        mPriceAdapter = new BannerPriceAdapter(mContext);
+        mHouseAdapter = new BannerHouseAdapter(mContext);
     }
 
     public void setDatas(List<NetworkListEntity> datas) {
@@ -81,6 +87,9 @@ public class NetworkListAdapter extends GroupedRecyclerViewAdapter {
 
     @Override
     public boolean hasHeader(int groupPosition) {
+        if (groupPosition == 1) {
+            return true;
+        }
         return false;
     }
 
@@ -91,11 +100,17 @@ public class NetworkListAdapter extends GroupedRecyclerViewAdapter {
 
     @Override
     public int getHeaderViewType(int groupPosition) {
+        if (groupPosition == 1) {
+            return FILTERVIEWID;
+        }
         return super.getHeaderViewType(groupPosition);
     }
 
     @Override
     public int getHeaderLayout(int viewType) {
+        if (viewType == FILTERVIEWID) {
+            return R.layout.view_house_section;
+        }
         return 0;
     }
 
@@ -125,7 +140,14 @@ public class NetworkListAdapter extends GroupedRecyclerViewAdapter {
 
     @Override
     public void onBindHeaderViewHolder(BaseViewHolder holder, int groupPosition) {
-
+        if (groupPosition == 1) {
+            RecyclerView recyclerView = holder.get(R.id.rv_quick_select);
+            LinearLayoutManager manager = new LinearLayoutManager(mContext);
+            manager.setOrientation(RecyclerView.HORIZONTAL);
+            recyclerView.setLayoutManager(manager);
+            recyclerView.setHasFixedSize(true);
+            recyclerView.setAdapter(mQuickAdapter);
+        }
     }
 
     @Override
@@ -141,16 +163,14 @@ public class NetworkListAdapter extends GroupedRecyclerViewAdapter {
             manager.setOrientation(RecyclerView.HORIZONTAL);
             priceRV.setLayoutManager(manager);
             priceRV.setHasFixedSize(true);
-            BannerPriceAdapter priceAdapter = new BannerPriceAdapter(mContext);
-            priceRV.setAdapter(priceAdapter);
+            priceRV.setAdapter(mPriceAdapter);
 
             RecyclerView sectionHouseV = holder.get(R.id.rv_house);
             LinearLayoutManager sectionManager = new LinearLayoutManager(mContext);
             sectionManager.setOrientation(RecyclerView.HORIZONTAL);
             sectionHouseV.setLayoutManager(sectionManager);
             sectionHouseV.setHasFixedSize(true);
-            BannerHouseAdapter houseAdapter = new BannerHouseAdapter(mContext);
-            sectionHouseV.setAdapter(houseAdapter);
+            sectionHouseV.setAdapter(mHouseAdapter);
         } else {
             NetworkListEntity model = mDatas.get(childPosition);
             // 给view填充数据实现方式一：绑定数据源，数据加工放到数据源那（ps：getBinding返回null，原因不知道）
