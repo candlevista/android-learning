@@ -5,29 +5,72 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".activity.NetworkListActivity">
-
-    <com.scwang.smart.refresh.layout.SmartRefreshLayout
-        android:id="@+id/sr_refresh"
+    <!--顶部banner和筛选控件-->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <com.scwang.smart.refresh.header.ClassicsHeader
+        <!--elevation=0dp去掉阴影-->
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/al_filter"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            app:elevation="0dp">
 
-        <com.donkingliang.groupedadapter.widget.StickyHeaderLayout
+            <com.google.android.material.appbar.CollapsingToolbarLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fitsSystemWindows="true"
+                app:layout_scrollFlags="scroll">
+
+                <include layout="@layout/banner_network_list" />
+            </com.google.android.material.appbar.CollapsingToolbarLayout>
+            <!--筛选控件-->
+            <com.example.androiddemo.view.HouseSectionView
+                android:id="@+id/include_filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <!--需要用RelativeLayout套住RecyclerView，否则RecyclerView会直接从0开始布局-->
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv_table"
+            <com.scwang.smart.refresh.layout.SmartRefreshLayout
+                android:id="@+id/sr_refresh"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <com.scwang.smart.refresh.header.ClassicsHeader
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <com.donkingliang.groupedadapter.widget.StickyHeaderLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_table"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_rv_list" />
+                </com.donkingliang.groupedadapter.widget.StickyHeaderLayout>
+
+                <com.scwang.smart.refresh.footer.ClassicsFooter
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+
+            <com.example.androiddemo.view.HouseFilterExpandView
+                android:id="@+id/vf_select_info"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@drawable/bg_rv_list" />
-        </com.donkingliang.groupedadapter.widget.StickyHeaderLayout>
+                android:visibility="gone">
 
-        <com.scwang.smart.refresh.footer.ClassicsFooter
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+            </com.example.androiddemo.view.HouseFilterExpandView>
+        </RelativeLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

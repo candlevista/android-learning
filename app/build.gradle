@@ -77,8 +77,10 @@ dependencies {
     implementation 'com.alibaba:fastjson:2.0.33'
     // 数据库
     implementation 'org.greenrobot:greendao:3.3.0'
-    // 吸顶分组RecyclerView
+    // 吸顶分组RecyclerView，不好用
     implementation 'com.github.donkingliang:GroupedRecyclerViewAdapter:2.4.3'
     // 轮播控件
     implementation 'com.github.xiaohaibin:XBanner:androidx_v1.2.6'
+    //手机查看logcate，targetSdk需要小于31
+//    debugImplementation 'com.gn.logcatlibrary:mylogcatlibrary:1.0.2'
 }
