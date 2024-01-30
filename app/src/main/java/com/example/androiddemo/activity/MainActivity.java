@@ -1,80 +1,74 @@
 package com.example.androiddemo.activity;
 
 import android.os.Bundle;
-
-import com.example.androiddemo.R;
-import com.google.android.material.snackbar.Snackbar;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.FragmentTransaction;
 
-import android.view.View;
-
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
-import androidx.navigation.ui.AppBarConfiguration;
-import androidx.navigation.ui.NavigationUI;
-
-import com.example.androiddemo.databinding.ActivityMainBinding;
-
-import android.view.Menu;
-import android.view.MenuItem;
-
-import okhttp3.OkHttpClient;
+import com.example.androiddemo.R;
+import com.example.androiddemo.fragment.FormFragment;
+import com.example.androiddemo.fragment.HouseListFragment;
 
 public class MainActivity extends AppCompatActivity {
 
-    private AppBarConfiguration appBarConfiguration;
-    private ActivityMainBinding binding;
+    FrameLayout mMainContent;
+
+    LinearLayout mFooterContent;
+
+    HouseListFragment mHouseListFragment;
+
+    FormFragment mFormFragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-        binding = ActivityMainBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
+        mMainContent = findViewById(R.id.fl_content);
+        mFooterContent = findViewById(R.id.ll_bottom_container);
+    }
 
-        setSupportActionBar(binding.toolbar);
-
-        NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
-        appBarConfiguration = new AppBarConfiguration.Builder(navController.getGraph()).build();
-        NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
-
-        binding.fab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                        .setAction("Action", null).show();
+    /**
+     * 隐藏其他不需要显示的Fragment
+     */
+    public void hintFragment(FragmentTransaction transaction) {
+        if (transaction != null) {
+            if (mHouseListFragment != null) {
+                transaction.hide(mHouseListFragment);
             }
-        });
-
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
-        getMenuInflater().inflate(R.menu.menu_main, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
-        int id = item.getItemId();
-
-        //noinspection SimplifiableIfStatement
-        if (id == R.id.action_settings) {
-            return true;
+            if (mFormFragment != null) {
+                transaction.hide(mFormFragment);
+            }
         }
-
-        return super.onOptionsItemSelected(item);
     }
 
-    @Override
-    public boolean onSupportNavigateUp() {
-        NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
-        return NavigationUI.navigateUp(navController, appBarConfiguration)
-                || super.onSupportNavigateUp();
+    private void changeIndex(Integer index) {
+        FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
+        hintFragment(transaction);
+        switch (index) {
+            case 0:
+            {
+                if (mHouseListFragment == null) {
+                    mHouseListFragment = new HouseListFragment();
+                    transaction.add(R.id.fl_content, mHouseListFragment);
+                }
+                transaction.show(mHouseListFragment);
+            }
+                break;
+            case 1:
+            {
+                if (mFormFragment == null) {
+                    mFormFragment = new FormFragment();
+                    transaction.add(R.id.fl_content, mFormFragment);
+                }
+                transaction.show(mFormFragment);
+            }
+            break;
+            default:
+                break;
+        }
+        transaction.commitAllowingStateLoss();// 提交更改
     }
 }

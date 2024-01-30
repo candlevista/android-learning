@@ -1,16 +1,18 @@
-package com.example.androiddemo.activity;
-
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
+package com.example.androiddemo.fragment;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.TextView;
-import android.widget.ViewFlipper;
+import android.view.ViewGroup;
 
-import com.alibaba.android.arouter.facade.annotation.Route;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
@@ -18,7 +20,6 @@ import com.example.androiddemo.R;
 import com.example.androiddemo.adapter.BannerPriceAdapter;
 import com.example.androiddemo.adapter.NetworkListAdapter;
 import com.example.androiddemo.adapter.QuickSelectAdapter;
-import com.example.androiddemo.constant.PathConstant;
 import com.example.androiddemo.entity.NetworkListEntity;
 import com.example.androiddemo.view.HouseFilterExpandView;
 import com.example.androiddemo.view.HouseSectionView;
@@ -32,14 +33,10 @@ import com.scwang.smart.refresh.layout.listener.OnRefreshListener;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.lang.reflect.Type;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-@Route(path = PathConstant.LIST)
-public class NetworkListActivity extends AppCompatActivity implements HouseSectionView.HouseSectionViewListener {
-
+public class HouseListFragment extends Fragment implements HouseSectionView.HouseSectionViewListener {
+    ConstraintLayout rootView;
     HouseSectionView mSectionView;
     AppBarLayout mAppBarLayout;
     RecyclerView mBannerPriceRV;
@@ -49,47 +46,55 @@ public class NetworkListActivity extends AppCompatActivity implements HouseSecti
     RefreshLayout mRefreshLayout;
     HouseFilterExpandView mExpandV;
 
+    @Nullable
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+        return rootView;
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_network_list);
+        rootView = (ConstraintLayout)View.inflate(getContext(), R.layout.fragment_network_list, null);
+
         initSubviews();
         mRefreshLayout.autoRefresh();
     }
 
     private void initSubviews() {
-        mAppBarLayout = findViewById(R.id.al_filter);
+        mAppBarLayout = rootView.findViewById(R.id.al_filter);
 
         // 总价（万）：
-        mBannerPriceRV = findViewById(R.id.rv_price_section);
-        LinearLayoutManager manager = new LinearLayoutManager(this);
+        mBannerPriceRV = rootView.findViewById(R.id.rv_price_section);
+        LinearLayoutManager manager = new LinearLayoutManager(getContext());
         manager.setOrientation(LinearLayoutManager.HORIZONTAL);//默认
         mBannerPriceRV.setLayoutManager(manager);
         // 当rv大小不随内容多少而变化时，设置该值，避免不必要的调用requestLayout，优化性能
         mBannerPriceRV.setHasFixedSize(true);
-        BannerPriceAdapter priceAdapter = new BannerPriceAdapter(this);
+        BannerPriceAdapter priceAdapter = new BannerPriceAdapter(getContext());
         mBannerPriceRV.setAdapter(priceAdapter);
 
         // 筛选控件
-        mSectionView = findViewById(R.id.include_filter);
+        mSectionView = rootView.findViewById(R.id.include_filter);
         mSectionView.setListener(this);
 
         // 快速筛选
         // 自定义view内的空间也能直接被activity获取
-        mQuickRV = findViewById(R.id.rv_quick_select);
-        manager = new LinearLayoutManager(this);
+        mQuickRV = rootView.findViewById(R.id.rv_quick_select);
+        manager = new LinearLayoutManager(getContext());
         manager.setOrientation(LinearLayoutManager.HORIZONTAL);//默认
         mQuickRV.setLayoutManager(manager);
         // 当rv大小不随内容多少而变化时，设置该值，避免不必要的调用requestLayout，优化性能
         mQuickRV.setHasFixedSize(true);
-        QuickSelectAdapter quickSelectAdapter = new QuickSelectAdapter(this);
+        QuickSelectAdapter quickSelectAdapter = new QuickSelectAdapter(getContext());
         mQuickRV.setAdapter(quickSelectAdapter);
 
-        mTableView = findViewById(R.id.rv_table);
+        mTableView = rootView.findViewById(R.id.rv_table);
         // 刷新
-        RefreshLayout refreshLayout = findViewById(R.id.sr_refresh);
-        refreshLayout.setRefreshHeader(new ClassicsHeader(this));
-        refreshLayout.setRefreshFooter(new ClassicsFooter(this));
+        RefreshLayout refreshLayout = rootView.findViewById(R.id.sr_refresh);
+        refreshLayout.setRefreshHeader(new ClassicsHeader(getContext()));
+        refreshLayout.setRefreshFooter(new ClassicsFooter(getContext()));
         refreshLayout.setOnRefreshListener(new OnRefreshListener() {
             @Override
             public void onRefresh(RefreshLayout refreshlayout) {
@@ -104,16 +109,16 @@ public class NetworkListActivity extends AppCompatActivity implements HouseSecti
         });
         mRefreshLayout = refreshLayout;
 
-        manager = new LinearLayoutManager(this);
+        manager = new LinearLayoutManager(getContext());
         manager.setOrientation(LinearLayoutManager.VERTICAL);//默认
         mTableView.setLayoutManager(manager);
         // 当rv大小不随内容多少而变化时，设置该值，避免不必要的调用requestLayout，优化性能
         mTableView.setHasFixedSize(true);
 
-        mAdapter = new NetworkListAdapter(this);
+        mAdapter = new NetworkListAdapter(getContext());
         mTableView.setAdapter(mAdapter);
 
-        mExpandV = findViewById(R.id.vf_select_info);
+        mExpandV = rootView.findViewById(R.id.vf_select_info);
     }
 
     private void initDatas() {
@@ -121,7 +126,7 @@ public class NetworkListActivity extends AppCompatActivity implements HouseSecti
             @Override
             public void run() {
                 try {
-                    InputStream inputStream = getAssets().open("house_list.json");
+                    InputStream inputStream = getContext().getAssets().open("house_list.json");
                     BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
                     String line;
                     StringBuilder builder = new StringBuilder();
@@ -137,7 +142,7 @@ public class NetworkListActivity extends AppCompatActivity implements HouseSecti
 
                     Thread.sleep(1000);
 
-                    runOnUiThread(new Runnable() {
+                    getActivity().runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
                             mRefreshLayout.finishRefresh();
@@ -158,21 +163,21 @@ public class NetworkListActivity extends AppCompatActivity implements HouseSecti
         mAppBarLayout.setExpanded(false);
         mExpandV.showAnima();
         switch (type) {
-            case Area:
-            {}
-                break;
-            case Price:
-            {}
-                break;
-            case Door:
-            {}
-                break;
-            case More:
-            {}
-                break;
-            case Sort:
-            {}
-                break;
+            case Area: {
+            }
+            break;
+            case Price: {
+            }
+            break;
+            case Door: {
+            }
+            break;
+            case More: {
+            }
+            break;
+            case Sort: {
+            }
+            break;
             default:
                 break;
         }
