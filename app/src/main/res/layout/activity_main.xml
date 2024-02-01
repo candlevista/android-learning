@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:cus="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -24,5 +25,26 @@
         android:layout_alignParentBottom="true"
         android:orientation="horizontal">
 
+        <com.example.androiddemo.view.FootButtonView
+            android:id="@+id/fbv_list"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            cus:OnTextColor="@color/tint"
+            cus:Text="列表"
+            cus:UnTextColor="@color/black"
+            cus:UnTopImages="@mipmap/btn_tab_home_nor"
+            cus:lottieAnim="maintab1.json" />
+
+        <com.example.androiddemo.view.FootButtonView
+            android:id="@+id/fbv_form"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            cus:OnTextColor="@color/tint"
+            cus:Text="表单"
+            cus:UnTextColor="@color/black"
+            cus:UnTopImages="@mipmap/btn_tab_msg_nor"
+            cus:lottieAnim="maintab2.json" />
     </LinearLayout>
 </RelativeLayout>

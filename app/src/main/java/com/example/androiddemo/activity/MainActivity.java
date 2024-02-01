@@ -1,6 +1,7 @@
 package com.example.androiddemo.activity;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
@@ -10,8 +11,9 @@ import androidx.fragment.app.FragmentTransaction;
 import com.example.androiddemo.R;
 import com.example.androiddemo.fragment.FormFragment;
 import com.example.androiddemo.fragment.HouseListFragment;
+import com.example.androiddemo.view.FootButtonView;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements View.OnClickListener {
 
     FrameLayout mMainContent;
 
@@ -21,6 +23,12 @@ public class MainActivity extends AppCompatActivity {
 
     FormFragment mFormFragment;
 
+    FootButtonView mHouseListFoot;
+
+    FootButtonView mFormFoot;
+
+    Integer selecedIndex = -1;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,6 +36,12 @@ public class MainActivity extends AppCompatActivity {
 
         mMainContent = findViewById(R.id.fl_content);
         mFooterContent = findViewById(R.id.ll_bottom_container);
+        mHouseListFoot = findViewById(R.id.fbv_list);
+        mHouseListFoot.setOnClickListener(this);
+        mFormFoot = findViewById(R.id.fbv_form);
+        mFormFoot.setOnClickListener(this);
+
+        changeIndex(0);
     }
 
     /**
@@ -45,30 +59,50 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void changeIndex(Integer index) {
+        if (selecedIndex == index) return;
+        selecedIndex = index;
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
         hintFragment(transaction);
         switch (index) {
-            case 0:
-            {
+            case 0: {
                 if (mHouseListFragment == null) {
                     mHouseListFragment = new HouseListFragment();
                     transaction.add(R.id.fl_content, mHouseListFragment);
                 }
                 transaction.show(mHouseListFragment);
+                mHouseListFoot.setChecked(true);
+                mFormFoot.setChecked(false);
             }
-                break;
-            case 1:
-            {
+            break;
+            case 1: {
                 if (mFormFragment == null) {
                     mFormFragment = new FormFragment();
                     transaction.add(R.id.fl_content, mFormFragment);
                 }
                 transaction.show(mFormFragment);
+                mHouseListFoot.setChecked(false);
+                mFormFoot.setChecked(true);
             }
             break;
             default:
                 break;
         }
         transaction.commitAllowingStateLoss();// 提交更改
+    }
+
+    @Override
+    public void onClick(View view) {
+        switch (view.getId()) {
+            case R.id.fbv_list: {
+                changeIndex(0);
+            }
+            break;
+            case R.id.fbv_form: {
+                changeIndex(1);
+            }
+            break;
+            default:
+                break;
+        }
     }
 }

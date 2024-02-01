@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 首页底部操作栏 -->
+    <declare-styleable name="footBtn">
+        <attr name="Checked" format="boolean" /> <!--是否被选中-->
+        <attr name="Text" format="reference|string" /><!--文本-->
+        <attr name="OnTextColor" format="reference" /><!--默认文本颜色-->
+        <attr name="UnTextColor" format="reference" /><!--选中的文本颜色-->
+        <attr name="UnTopImages" format="reference" /><!--选中的图片-->
+        <attr name="lottieAnim" format="reference|string" /><!--lottie文件-->
+    </declare-styleable>
+</resources>
