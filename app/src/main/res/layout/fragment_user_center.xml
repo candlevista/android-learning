@@ -1,0 +1,929 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nestsl_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    android:descendantFocusability="blocksDescendants">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:animateLayoutChanges="true"
+        android:descendantFocusability="blocksDescendants"
+        android:paddingBottom="40dp">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="145dp"
+            android:background="@drawable/bg_uc"
+            tools:ignore="MissingConstraints" />
+
+        <LinearLayout
+            android:id="@+id/lu_user_top"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            >
+
+            <View
+                android:id="@+id/view_status_bar"
+                android:layout_width="match_parent"
+                android:layout_height="0dp" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/tv_tool_kefu"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@mipmap/icon_kefu"
+                    android:paddingLeft="10dp"
+                    android:paddingTop="16dp"
+                    android:paddingRight="20dp"
+                    android:paddingBottom="4dp"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintRight_toLeftOf="@+id/iv_user_setting"/>
+
+                <ImageView
+                    android:id="@+id/iv_user_setting"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@mipmap/icon_shezhi"
+                    android:paddingLeft="10dp"
+                    android:paddingTop="16dp"
+                    android:paddingRight="20dp"
+                    android:paddingBottom="4dp"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ly_top_login"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/iv_user_portrait"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_marginLeft="12dp"
+                    android:src="@mipmap/icon_uc_head_default"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+                <View
+                    android:id="@+id/iv_portrait_reddot"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/view_red_dot"
+                    app:layout_constraintRight_toRightOf="@+id/iv_user_portrait"
+                    app:layout_constraintTop_toTopOf="@+id/iv_user_portrait"
+                    />
+
+                <TextView
+                    android:id="@+id/tv_user_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="3dp"
+                    android:text="牛逼"
+                    android:textSize="18sp"
+                    android:textColor="#000000"
+                    app:layout_constraintLeft_toRightOf="@+id/iv_user_portrait"
+                    app:layout_constraintTop_toTopOf="@+id/iv_user_portrait"
+                    />
+
+                <TextView
+                    android:id="@+id/tv_user_shenfen"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp"
+                    android:drawablePadding="3dp"
+                    android:drawableLeft="@mipmap/icon_user_shenfen"
+                    android:background="@drawable/bg_user_shenfen"
+                    app:layout_constraintLeft_toRightOf="@+id/tv_user_name"
+                    app:layout_constraintTop_toTopOf="@+id/tv_user_name"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_user_name"
+                    android:gravity="center_vertical"
+                    android:text="牛牛牛"
+                    android:textSize="10sp"
+                    android:textColor="#333333"
+                    android:paddingRight="5dp"
+                    />
+
+                <com.nex3z.flowlayout.FlowLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4.5dp"
+                    android:layout_marginLeft="10dp"
+                    android:orientation="horizontal"
+                    app:flChildSpacing="5dp"
+                    app:flChildSpacingForLastRow="align"
+                    app:flRowSpacing="5dp"
+                    app:layout_constraintLeft_toRightOf="@+id/iv_user_portrait"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_user_name">
+
+                    <TextView
+                        android:id="@+id/tv_user_shiming"
+                        android:layout_width="wrap_content"
+                        android:layout_height="16dp"
+                        android:background="@drawable/bg_user_portrait_btn"
+                        android:gravity="center"
+                        android:paddingLeft="5.5dp"
+                        android:paddingRight="5.5dp"
+                        android:text="实名认证"
+                        android:textSize="10sp"
+                        android:textColor="#333333"
+                        android:drawableRight="@mipmap/ic_uc_more"/>
+
+                    <TextView
+                        android:id="@+id/tv_user_yezhu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="16dp"
+                        android:background="@drawable/bg_user_portrait_btn"
+                        android:gravity="center"
+                        android:paddingLeft="5.5dp"
+                        android:paddingRight="5.5dp"
+                        android:text="业主认证"
+                        android:textSize="10sp"
+                        android:textColor="#333333"
+                        android:drawableRight="@mipmap/ic_uc_more"/>
+
+                    <TextView
+                        android:id="@+id/tv_user_qiye"
+                        android:layout_width="wrap_content"
+                        android:layout_height="16dp"
+                        android:background="@drawable/bg_user_portrait_btn"
+                        android:gravity="center"
+                        android:paddingLeft="5.5dp"
+                        android:paddingRight="5.5dp"
+                        android:text="企业认证"
+                        android:textSize="10sp"
+                        android:textColor="#333333"/>
+
+                    <TextView
+                        android:id="@+id/tv_weimai_yezhu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="16dp"
+                        android:background="@drawable/bg_user_portrait_btn"
+                        android:gravity="center"
+                        android:paddingLeft="5.5dp"
+                        android:paddingRight="5.5dp"
+                        android:text="委卖业主"
+                        android:textSize="10sp"
+                        android:textColor="#333333"
+                        android:drawableRight="@mipmap/ic_uc_more"/>
+
+                    <TextView
+                        android:id="@+id/tv_user_exclusive"
+                        android:layout_width="wrap_content"
+                        android:layout_height="16dp"
+                        android:layout_centerInParent="true"
+                        android:drawableRight="@mipmap/ic_uc_more"
+                        android:drawablePadding="1dp"
+                        android:gravity="center"
+                        android:paddingLeft="5.5dp"
+                        android:paddingRight="5.5dp"
+                        android:text="专属码"
+                        android:textColor="#333333"
+                        android:textSize="10sp" />
+
+                </com.nex3z.flowlayout.FlowLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <LinearLayout
+                android:id="@+id/ly_top_unlogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_marginTop="10dp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <TextView
+                    android:id="@+id/tv_unlogin_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="立即登录，新人1200元乐乐券秒到账"
+                    android:textColor="#000000"
+                    android:textSize="18sp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="注册手机号码不会透露给经纪人"
+                    android:textColor="#666666"
+                    android:textSize="12sp"/>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/iv_user_unlogin"
+                        android:layout_width="148dp"
+                        android:layout_height="35dp"
+                        android:scaleType="fitXY"
+                        android:src="@mipmap/icon_user_unlogin" />
+
+                    <ImageView
+                        android:id="@+id/iv_user_unlogin_weixin"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:src="@mipmap/icon_user_unlogin_wx" />
+
+                    <ImageView
+                        android:id="@+id/iv_user_unlogin_qq"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="20dp"
+                        android:src="@mipmap/icon_user_unlogin_qq" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
+                android:gravity="center">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/ly_collect_house"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <View
+                        android:id="@+id/red_collect_house"
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:layout_marginTop="1dp"
+                        android:layout_marginRight="2dp"
+                        android:background="@drawable/my_focus_red_spot"
+                        android:visibility="gone"
+                        app:layout_constraintRight_toRightOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tv_collect_house"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textColor="#333333"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintLeft_toLeftOf="parent"
+                        app:layout_constraintRight_toRightOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <com.example.androiddemo.view.MidBlackTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="我的关注"
+                        android:textColor="#333333"
+                        android:textSize="12sp"
+                        app:layout_constraintLeft_toLeftOf="parent"
+                        app:layout_constraintRight_toRightOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tv_collect_house" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <LinearLayout
+                    android:id="@+id/ly_collect_xq"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_collect_xq"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textColor="#333333"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <com.example.androiddemo.view.MidBlackTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="关注小区"
+                        android:textColor="#333333"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ly_browse_record"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_browse_record"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="#333333"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <com.example.androiddemo.view.MidBlackTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="浏览记录"
+                        android:textColor="#333333"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ly_user_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_user_card"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textColor="#333333"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <com.example.androiddemo.view.MidBlackTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="我的卡券"
+                        android:textColor="#333333"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_lele_quan"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginLeft="12dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginRight="12dp"
+                android:background="@drawable/bg_add_house_detail_layout">
+
+                <LinearLayout
+                    android:id="@+id/ly_zf_lele_quan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/tv_zf_lele_quan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="—"
+                            android:textColor="#000000"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_zf_lele_quan_unit"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="2dp"
+                            android:text="元"
+                            android:textColor="#333333"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="租房乐乐券余额"
+                        android:textColor="#333333"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ly_esf_lele_quan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:gravity="center">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/tv_esf_lele_quan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="—"
+                            android:textColor="#000000"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_esf_lele_quan_unit"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="2dp"
+                            android:text="元"
+                            android:textColor="#333333"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="购房乐乐券余额"
+                        android:textColor="#333333"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/v_line_lele"
+                    android:layout_width="0.5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="20dp"
+                    android:background="#EEEEEE" />
+
+                <LinearLayout
+                    android:id="@+id/ly_lele_quan_acount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:layout_width="36dp"
+                        android:layout_height="26dp"
+                        app:lottie_autoPlay="true"
+                        app:lottie_fileName="user_lele_quan.json"
+                        app:lottie_loop="true" />
+
+                    <TextView
+                        android:id="@+id/tv_lele_quan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="乐乐券账户"
+                        android:textColor="#333333"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_fw"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginRight="12dp"
+                android:background="@drawable/bg_add_house_detail_layout"
+                android:orientation="horizontal"
+                android:paddingLeft="4dp"
+                android:paddingTop="16dp"
+                android:paddingRight="4dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:id="@+id/tv_user_lookhouse"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:drawableTop="@mipmap/icon_uc_kfgl"
+                    android:text="看房管理"
+                    android:drawablePadding="4dp"
+                    android:textSize="12sp"
+                    android:textColor="#333333"/>
+
+                <TextView
+                    android:id="@+id/tv_user_entrust"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:drawableTop="@mipmap/icon_uc_wdwt"
+                    android:text="我的委托"
+                    android:drawablePadding="4dp"
+                    android:textSize="12sp"
+                    android:textColor="#333333"/>
+
+                <TextView
+                    android:id="@+id/tv_user_rent"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:drawableTop="@mipmap/icon_uc_wdzy"
+                    android:text="我的租约"
+                    android:drawablePadding="4dp"
+                    android:textSize="12sp"
+                    android:textColor="#333333"/>
+
+                <TextView
+                    android:id="@+id/tv_user_deal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:drawableTop="@mipmap/icon_uc_wdjy"
+                    android:text="交易服务"
+                    android:drawablePadding="4dp"
+                    android:textSize="12sp"
+                    android:textColor="#333333"/>
+
+                <TextView
+                    android:id="@+id/tv_user_hetong"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:drawableTop="@mipmap/icon_uc_wdht"
+                    android:text="我的合同"
+                    android:drawablePadding="4dp"
+                    android:textSize="12sp"
+                    android:textColor="#333333"/>
+
+            </LinearLayout>
+
+            <com.nex3z.flowlayout.FlowLayout
+                android:layout_width="match_parent"
+                android:layout_height="10dp"
+                android:layout_marginLeft="12dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginRight="12dp"
+                android:orientation="horizontal"
+                app:flChildSpacing="5dp"
+                app:flRowSpacing="5dp"
+                android:background="@drawable/bg_add_house_detail_layout">
+
+            </com.nex3z.flowlayout.FlowLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ly_house_nomarl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginRight="12dp"
+                android:background="@drawable/bg_add_house_detail_layout">
+
+                <com.example.androiddemo.view.MidBlackTextView
+                    android:id="@+id/tv_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="我的房子"
+                    android:textColor="#000000"
+                    android:textSize="16sp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginLeft="10dp"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintLeft_toLeftOf="parent"/>
+
+                <TextView
+                    android:id="@+id/tv_index"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="21dp"
+                    android:layout_marginRight="16dp"
+                    android:text="1/5"
+                    android:textColor="#000000"
+                    android:textSize="14sp"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+                <com.stx.xhb.androidx.XBanner
+                    android:id="@+id/list_house_nomarl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_title"/>
+
+                <LinearLayout
+                    android:id="@+id/ll_myhouse_indicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="3dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_user_myhouse_indicator"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    app:layout_constraintTop_toBottomOf="@+id/list_house_nomarl"
+                    app:layout_constraintLeft_toLeftOf="@+id/list_house_nomarl"
+                    app:layout_constraintRight_toRightOf="@+id/list_house_nomarl"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginLeft="12dp"
+                android:layout_marginRight="12dp"
+                android:background="@drawable/bg_add_house_detail_layout"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:id="@+id/ly_house_default"
+                    android:layout_width="match_parent"
+                    android:layout_height="92dp">
+
+                    <com.example.androiddemo.view.MidBlackTextView
+                        android:id="@+id/tv_house_default_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="添加我的房子,掌握邻里动态"
+                        android:layout_marginLeft="24dp"
+                        android:layout_marginTop="26dp"
+                        android:textColor="#000000"
+                        android:textSize="16sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_house_default_subtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/tv_house_default_title"
+                        android:layout_alignLeft="@+id/tv_house_default_title"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="20dp"
+                        android:text="随时掌握小区均价与邻里成交动态"
+                        android:textColor="#999999"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tv_house_default_add"
+                        android:layout_width="80dp"
+                        android:layout_height="30dp"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginRight="16dp"
+                        android:background="@drawable/bg_user_house_default_btn"
+                        android:gravity="center"
+                        android:text="+立即添加"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:id="@+id/ly_house_release_sell"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1">
+
+                        <TextView
+                            android:id="@+id/tv_add_house"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:layout_gravity="center"
+                            android:drawableLeft="@mipmap/icon_user_release_sell"
+                            android:text="我要买房"
+                            android:textColor="#000000"
+                            android:textSize="14sp"/>
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/ly_house_release_rent"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1">
+
+                        <TextView
+                            android:id="@+id/tv_rent_house"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:layout_gravity="center"
+                            android:drawableLeft="@mipmap/icon_user_release_sell"
+                            android:text="我要买房"
+                            android:textColor="#000000"
+                            android:textSize="14sp"/>
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/ly_house_release_addhouse"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1">
+
+                        <TextView
+                            android:id="@+id/tv_house_release_addhouse"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:drawableLeft="@mipmap/icon_user_release_addhouse"
+                            android:drawablePadding="2dp"
+                            android:gravity="center_vertical"
+                            android:text="房屋估值"
+                            android:textColor="#000000"
+                            android:textSize="14sp" />
+
+                    </FrameLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ly_agent_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginRight="12dp"
+                android:paddingBottom="15dp"
+                android:background="@drawable/bg_add_house_detail_layout">
+
+                <com.example.androiddemo.view.MidBlackTextView
+                    android:id="@+id/text_agent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginLeft="10dp"
+                    android:text="我的经纪人"
+                    android:textColor="#000000"
+                    android:textSize="16sp"/>
+
+                <ImageView
+                    android:id="@+id/iv_agent"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginLeft="19dp"
+                    android:src="@mipmap/default_agent"
+                    app:layout_constraintTop_toBottomOf="@+id/text_agent"
+                    app:layout_constraintStart_toStartOf="parent"/>
+
+                <com.example.androiddemo.view.MidBlackTextView
+                    android:id="@+id/tv_agent_tag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="15dp"
+                    android:layout_marginTop="34dp"
+                    android:minWidth="45dp"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:background="@drawable/bg_agent_tag_xl"
+                    android:text="高学历"
+                    android:textColor="#ff834107"
+                    android:textSize="9sp"
+                    android:gravity="center"
+                    app:layout_constraintTop_toTopOf="@+id/iv_agent"
+                    app:layout_constraintLeft_toLeftOf="@+id/iv_agent"
+                    app:layout_constraintRight_toRightOf="@+id/iv_agent"/>
+
+                <com.example.androiddemo.view.MidBlackTextView
+                    android:id="@+id/tv_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="马冬冬"
+                    android:textColor="#000000"
+                    android:textSize="16sp"
+                    android:layout_marginLeft="16dp"
+                    android:layout_marginTop="3dp"
+                    app:layout_constraintLeft_toRightOf="@+id/iv_agent"
+                    app:layout_constraintTop_toTopOf="@+id/iv_agent"/>
+
+                <TextView
+                    android:id="@+id/tv_scroce_below"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="5.0分"
+                    android:textColor="#F58E17"
+                    android:textSize="12sp"
+                    android:layout_marginLeft="5dp"
+                    app:layout_constraintLeft_toRightOf="@+id/tv_name"
+                    app:layout_constraintTop_toTopOf="@+id/tv_name"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_name"/>
+
+                <ImageView
+                    android:id="@+id/iv_agent_card"
+                    android:layout_width="20dp"
+                    android:layout_height="13dp"
+                    android:src="@mipmap/icon_agent_card"
+                    android:layout_marginLeft="4dp"
+                    app:layout_constraintLeft_toRightOf="@+id/tv_scroce_below"
+                    app:layout_constraintTop_toTopOf="@+id/tv_scroce_below"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_scroce_below"/>
+
+                <TextView
+                    android:id="@+id/tv_agent_department"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="J德意名居二组"
+                    android:textColor="#999999"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_name"
+                    app:layout_constraintLeft_toLeftOf="@+id/tv_name"/>
+
+                <TextView
+                    android:id="@+id/view_user_agent_tv_more"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableRight="@mipmap/icon_uc_agent_more"
+                    android:paddingRight="8dp"
+                    android:text="更多"
+                    android:textColor="#666666"
+                    android:textSize="14sp"
+                    android:layout_marginRight="10dp"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/text_agent"
+                    app:layout_constraintBottom_toBottomOf="@+id/text_agent"/>
+
+                <ImageView
+                    android:id="@+id/iv_message"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:src="@mipmap/user_agent_im"
+                    android:layout_marginRight="10dp"
+                    app:layout_constraintRight_toLeftOf="@+id/iv_phone"
+                    app:layout_constraintTop_toTopOf="@+id/iv_phone"
+                    app:layout_constraintBottom_toBottomOf="@+id/iv_phone"/>
+
+                <ImageView
+                    android:id="@+id/iv_phone"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:src="@mipmap/user_agent_phone"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginRight="10dp"
+                    app:layout_constraintTop_toBottomOf="@+id/view_user_agent_tv_more"
+                    app:layout_constraintRight_toRightOf="parent"/>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <com.example.androiddemo.util.magicIndicator.MagicIndicator
+                android:id="@+id/houseIndicator"
+                android:layout_width="wrap_content"
+                android:layout_height="22.5dp"
+                android:layout_marginLeft="6dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_house"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@null"/>
+
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

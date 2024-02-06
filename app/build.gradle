@@ -83,6 +83,8 @@ dependencies {
     implementation 'com.github.xiaohaibin:XBanner:androidx_v1.2.6'
     //手机查看logcate，targetSdk需要小于31
 //    debugImplementation 'com.gn.logcatlibrary:mylogcatlibrary:1.0.2'
-
+    // 动画
     implementation 'com.airbnb.android:lottie:6.3.0'
+    // 流式布局
+    implementation 'com.nex3z:flow-layout:1.3.3'
 }

@@ -11,6 +11,7 @@ import androidx.fragment.app.FragmentTransaction;
 import com.example.androiddemo.R;
 import com.example.androiddemo.fragment.FormFragment;
 import com.example.androiddemo.fragment.HouseListFragment;
+import com.example.androiddemo.fragment.UserCenterFragment;
 import com.example.androiddemo.view.FootButtonView;
 
 public class MainActivity extends AppCompatActivity implements View.OnClickListener {
@@ -23,9 +24,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     FormFragment mFormFragment;
 
+    UserCenterFragment mUserFragment;
+
     FootButtonView mHouseListFoot;
 
     FootButtonView mFormFoot;
+
+    FootButtonView mUserFoot;
 
     Integer selecedIndex = -1;
 
@@ -40,6 +45,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         mHouseListFoot.setOnClickListener(this);
         mFormFoot = findViewById(R.id.fbv_form);
         mFormFoot.setOnClickListener(this);
+        mUserFoot = findViewById(R.id.fbv_user);
+        mUserFoot.setOnClickListener(this);
 
         changeIndex(0);
     }
@@ -54,6 +61,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             }
             if (mFormFragment != null) {
                 transaction.hide(mFormFragment);
+            }
+            if (mUserFragment != null) {
+                transaction.hide(mUserFragment);
             }
         }
     }
@@ -72,6 +82,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 transaction.show(mHouseListFragment);
                 mHouseListFoot.setChecked(true);
                 mFormFoot.setChecked(false);
+                mUserFoot.setChecked(false);
             }
             break;
             case 1: {
@@ -82,6 +93,18 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 transaction.show(mFormFragment);
                 mHouseListFoot.setChecked(false);
                 mFormFoot.setChecked(true);
+                mUserFoot.setChecked(false);
+            }
+            break;
+            case 2: {
+                if (mUserFragment == null) {
+                    mUserFragment = new UserCenterFragment();
+                    transaction.add(R.id.fl_content, mUserFragment);
+                }
+                transaction.show(mUserFragment);
+                mHouseListFoot.setChecked(false);
+                mFormFoot.setChecked(false);
+                mUserFoot.setChecked(true);
             }
             break;
             default:
@@ -99,6 +122,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             break;
             case R.id.fbv_form: {
                 changeIndex(1);
+            }
+            break;
+            case R.id.fbv_user: {
+                changeIndex(2);
             }
             break;
             default:

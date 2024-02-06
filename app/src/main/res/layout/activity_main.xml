@@ -46,5 +46,16 @@
             cus:UnTextColor="@color/black"
             cus:UnTopImages="@mipmap/btn_tab_msg_nor"
             cus:lottieAnim="maintab2.json" />
+
+        <com.example.androiddemo.view.FootButtonView
+            android:id="@+id/fbv_user"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            cus:OnTextColor="@color/tint"
+            cus:Text="个人中心"
+            cus:UnTextColor="@color/black"
+            cus:UnTopImages="@mipmap/btn_tab_msg_nor"
+            cus:lottieAnim="maintab3.json" />
     </LinearLayout>
 </RelativeLayout>

@@ -40,6 +40,8 @@ public class FormFragment extends Fragment {
     private static final int ASK_PERM = 100;
 
     RelativeLayout rootView;
+
+    TextView navTitle;
     // 问题
     TextView wtTextV;
     // 建议
@@ -75,12 +77,14 @@ public class FormFragment extends Fragment {
     }
 
     private void initBind() {
+        navTitle = rootView.findViewById(R.id.tv_nav_title);
         wtTextV = rootView.findViewById(R.id.tv_fklx_wt);
         jyTextV = rootView.findViewById(R.id.tv_fklx_jy);
         wzmsEditText = rootView.findViewById(R.id.et_wzms_content);
         wzmsCount = rootView.findViewById(R.id.tv_wzms_count);
         scfjView = rootView.findViewById(R.id.gv_scfj_content);
 
+        navTitle.setText("表单");
         wtTextV.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
