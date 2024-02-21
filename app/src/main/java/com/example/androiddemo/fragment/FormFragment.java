@@ -183,6 +183,7 @@ public class FormFragment extends Fragment {
     }
 
     private void takePicture() {
+
         if (EasyPermissions.hasPermissions(getContext(), Manifest.permission.CAMERA)) {
             // 创建一个临时文件用于保存拍照后的照片
             File photoFile = createTempImageFile();
