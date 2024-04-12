@@ -11,7 +11,9 @@ import androidx.annotation.Nullable;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 
+import com.alibaba.android.arouter.launcher.ARouter;
 import com.example.androiddemo.R;
+import com.example.androiddemo.constant.PathConstant;
 
 public class UserCenterFragment extends Fragment implements View.OnClickListener {
     NestedScrollView rootView;
@@ -40,6 +42,7 @@ public class UserCenterFragment extends Fragment implements View.OnClickListener
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_user_unlogin: {
+                ARouter.getInstance().build(PathConstant.SECOND).navigation();
                 break;
             }
             default:

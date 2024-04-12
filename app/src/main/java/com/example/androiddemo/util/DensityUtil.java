@@ -12,9 +12,7 @@ import android.util.TypedValue;
 import android.view.Display;
 import android.view.WindowManager;
 
-import com.example.androiddemo.activity.BaseApplication;
-
-import java.text.DecimalFormat;
+import com.example.androiddemo.application.BaseApplication;
 
 
 /**

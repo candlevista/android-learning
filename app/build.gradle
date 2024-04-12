@@ -7,7 +7,7 @@ android {
     compileSdk 33
 
     defaultConfig {
-        applicationId "com.example.androiddemo"
+        applicationId "com.candlevista.androiddemo"
         minSdk 26
         targetSdk 33
         versionCode 1
@@ -22,6 +22,11 @@ android {
             }
         }
         resValue "string", "app_name", "AndroidDemo测试环境"
+
+        ndk {
+            // 设置支持的SO库架构（开发者可以根据需要，选择一个或多个平台的so）
+            abiFilters "armeabi", "armeabi-v7a", "arm64-v8a"//, "x86","x86_64"
+        }
     }
 
     buildTypes {
@@ -87,4 +92,7 @@ dependencies {
     implementation 'com.airbnb.android:lottie:6.3.0'
     // 流式布局
     implementation 'com.nex3z:flow-layout:1.3.3'
+
+    implementation 'com.baidu.lbsyun:BaiduMapSDK_Map:7.5.4'
+    implementation 'com.baidu.lbsyun:BaiduMapSDK_Location:9.3.7'
 }

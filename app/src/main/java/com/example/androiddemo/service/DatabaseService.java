@@ -1,18 +1,13 @@
 package com.example.androiddemo.service;
 
-import android.app.Application;
 import android.content.Intent;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.JobIntentService;
 
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
-import com.alibaba.fastjson.JSONPObject;
-import com.example.androiddemo.activity.BaseApplication;
+import com.example.androiddemo.application.BaseApplication;
 import com.example.androiddemo.entity.PlaceEntity;
 import com.example.androiddemo.entity.PlaceEntityDao;
 import com.example.androiddemo.entity.StationEntityDao;
@@ -22,7 +17,6 @@ import com.zhy.http.okhttp.OkHttpUtils;
 import com.zhy.http.okhttp.callback.StringCallback;
 
 import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.example.androiddemo.activity;
+package com.example.androiddemo.application;
 
 import android.content.Intent;
 import android.database.sqlite.SQLiteDatabase;
@@ -8,17 +8,16 @@ import androidx.annotation.NonNull;
 import androidx.multidex.MultiDexApplication;
 
 import com.alibaba.android.arouter.launcher.ARouter;
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONArray;
+import com.baidu.location.LocationClient;
+import com.baidu.mapapi.CoordType;
+import com.baidu.mapapi.SDKInitializer;
+import com.baidu.mapapi.common.BaiduMapSDKException;
 import com.example.androiddemo.BuildConfig;
 import com.example.androiddemo.entity.DaoMaster;
 import com.example.androiddemo.entity.DaoSession;
-import com.example.androiddemo.entity.SubwayEntity;
-import com.example.androiddemo.entity.SubwayEntityDao;
 import com.example.androiddemo.service.DatabaseService;
 import com.example.androiddemo.util.CommonUtil;
 import com.zhy.http.okhttp.OkHttpUtils;
-import com.zhy.http.okhttp.callback.StringCallback;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -26,10 +25,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-import okhttp3.Call;
 import okhttp3.OkHttpClient;
 
 public class BaseApplication extends MultiDexApplication {
@@ -85,6 +82,15 @@ public class BaseApplication extends MultiDexApplication {
                 .build();
 
         OkHttpUtils.initClient(okHttpClient);
+        // 百度地图
+        SDKInitializer.setAgreePrivacy(this, true);
+        try {
+            // 在使用 SDK 各组间之前初始化 context 信息，传入 ApplicationContext
+            SDKInitializer.initialize(this);
+            SDKInitializer.setCoordType(CoordType.BD09LL);
+        } catch (BaiduMapSDKException e) {
+
+        }
     }
 
     private void initDataBase() {
