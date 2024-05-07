@@ -3,6 +3,8 @@
 buildscript {
     dependencies {
         classpath 'org.greenrobot:greendao-gradle-plugin:3.3.1' // add plugin
+//        classpath "com.bytedance.android:aabresguard-plugin:0.1.8" // 缩小AAB包大小的工具
+        classpath 'com.tencent.mm:AndResGuard-gradle-plugin:1.2.21' // 缩小APK包大小的工具，没配置完，会报错
     }
 }
 

@@ -90,7 +90,7 @@ public class SecondActivity extends AppCompatActivity implements EasyPermissions
     }
 
     final int ACCESS_COARSE_LOCATION = 111;
-    // 该注解可以在用户点了同意权限后让方法自动再调一次，但需要实现onRequestPermissionsResult
+    // 该注解可以在用户点了同意权限后让方法自动再调一次，但依然需要实现onRequestPermissionsResult
     @AfterPermissionGranted(ACCESS_COARSE_LOCATION)
     private void requestLocation() {
         if (EasyPermissions.hasPermissions(this, Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) {
@@ -98,6 +98,24 @@ public class SecondActivity extends AppCompatActivity implements EasyPermissions
         } else {
             EasyPermissions.requestPermissions(this, "需开启定位权限，方可使用地图功能", ACCESS_COARSE_LOCATION,
                     Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        EasyPermissions.onRequestPermissionsResult(requestCode, permissions, grantResults, this);
+    }
+
+    @Override
+    public void onPermissionsGranted(int requestCode, List<String> list) {
+
+    }
+
+    @Override
+    public void onPermissionsDenied(int requestCode, List<String> list) {
+        if (requestCode == ACCESS_COARSE_LOCATION) {
+            ToastUtil.showSingletonToast("请开启定位");
         }
     }
 
@@ -146,24 +164,6 @@ public class SecondActivity extends AppCompatActivity implements EasyPermissions
             mBaiduMap.animateMapStatus(MapStatusUpdateFactory.newMapStatus(builder.build()));
             Log.d("baidu", "lat==="+location.getLatitude());
             Log.d("baidu", "lng==="+location.getLongitude());
-        }
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        EasyPermissions.onRequestPermissionsResult(requestCode, permissions, grantResults, this);
-    }
-
-    @Override
-    public void onPermissionsGranted(int requestCode, List<String> list) {
-
-    }
-
-    @Override
-    public void onPermissionsDenied(int requestCode, List<String> list) {
-        if (requestCode == ACCESS_COARSE_LOCATION) {
-            ToastUtil.showSingletonToast("请开启定位");
         }
     }
 }
