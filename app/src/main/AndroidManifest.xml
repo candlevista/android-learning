@@ -44,6 +44,12 @@
             android:name=".activity.SecondActivity"
             android:exported="false" />
         <activity
+            android:name=".activity.BlueToothActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.SerialActivity"
+            android:exported="false" />
+        <activity
             android:name=".activity.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.AndroidDemo.NoActionBar">
