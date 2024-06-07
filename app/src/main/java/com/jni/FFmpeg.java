@@ -1,5 +1,5 @@
 package com.jni;
-
+// FFmpeg版本4.2.2
 public class FFmpeg {
 
     static {
@@ -16,5 +16,11 @@ public class FFmpeg {
 
     public static native String run();
 
+    /**
+     * 解码mp3为pcm
+     * @param src
+     * @param out
+     */
+    public static native void decodeAudio(String src, String out);
 }
 

@@ -13,7 +13,15 @@ extern "C" {
  * Signature: ()Ljava/lang/String;
  */
 JNIEXPORT jstring JNICALL Java_com_jni_FFmpeg_run
-  (JNIEnv *, jclass);
+        (JNIEnv *, jclass);
+
+/*
+ * Class:     com_jni_FFmpeg
+ * Method:    decodeAudio
+ * Signature: (Ljava/lang/String;Ljava/lang/String;)V
+ */
+JNIEXPORT void JNICALL Java_com_jni_FFmpeg_decodeAudio
+        (JNIEnv *, jclass, jstring, jstring);
 
 #ifdef __cplusplus
 }
