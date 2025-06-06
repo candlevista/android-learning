@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.multidex.MultiDexApplication;
 
 import com.alibaba.android.arouter.launcher.ARouter;
@@ -17,6 +18,9 @@ import com.example.androiddemo.entity.DaoMaster;
 import com.example.androiddemo.entity.DaoSession;
 import com.example.androiddemo.service.DatabaseService;
 import com.example.androiddemo.util.CommonUtil;
+import com.xingin.xhssharesdk.callback.XhsShareRegisterCallback;
+import com.xingin.xhssharesdk.core.XhsShareSdk;
+import com.xingin.xhssharesdk.model.config.XhsShareGlobalConfig;
 import com.zhy.http.okhttp.OkHttpUtils;
 
 import java.io.BufferedWriter;
@@ -91,6 +95,21 @@ public class BaseApplication extends MultiDexApplication {
         } catch (BaiduMapSDKException e) {
 
         }
+    
+        XhsShareGlobalConfig config = new XhsShareGlobalConfig();
+        config.setEnableLog(true);
+        config.setClearCacheWhenShareComplete(true);
+        XhsShareSdk.registerApp(this, "aserbao", config, new XhsShareRegisterCallback() {
+            @Override
+            public void onSuccess() {
+
+            }
+
+            @Override
+            public void onError(int i, String s, @Nullable Exception e) {
+
+            }
+        });
     }
 
     private void initDataBase() {

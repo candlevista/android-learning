@@ -35,6 +35,7 @@ import com.example.androiddemo.adapter.SecondTableAdapter;
 import com.example.androiddemo.constant.PathConstant;
 import com.example.androiddemo.util.DeviceUtils;
 import com.example.androiddemo.util.ToastUtil;
+import com.liulishuo.okdownload.OkDownload;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -94,6 +95,8 @@ public class SecondActivity extends AppCompatActivity implements EasyPermissions
         } catch (Exception e) {
             Log.e("rocket", "定位异常");
         }
+
+        OkDownload.Builder builder = new OkDownload.Builder(this);
     }
 
     final int ACCESS_COARSE_LOCATION = 111;
