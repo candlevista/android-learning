@@ -12,7 +12,7 @@ import android.util.TypedValue;
 import android.view.Display;
 import android.view.WindowManager;
 
-import com.example.androiddemo.application.BaseApplication;
+import com.example.androiddemo.application.BaseApplicationLike;
 
 
 /**
@@ -27,7 +27,7 @@ public class DensityUtil {
     }
 
     public static int dip2px(float dpValue) {
-        final float scale = BaseApplication.getInstance().getResources().getDisplayMetrics().density;
+        final float scale = BaseApplicationLike.getInstanceApplication().getResources().getDisplayMetrics().density;
         return (int) (dpValue * scale + 0.5f);
     }
 
@@ -58,7 +58,7 @@ public class DensityUtil {
 
     public static int sp2dip(float spValue) {
         try {
-            return (int) (TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, spValue, BaseApplication.getInstance().getResources().getDisplayMetrics()));
+            return (int) (TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, spValue, BaseApplicationLike.getInstanceApplication().getResources().getDisplayMetrics()));
 
         } catch (Exception e) {
             return (int) spValue;
@@ -98,11 +98,10 @@ public class DensityUtil {
     /**
      * 获取屏幕宽度
      *
-     * @param c
      * @return
      */
     public static int getScreenWidth() {
-        return BaseApplication.getInstance().getResources().getDisplayMetrics().widthPixels;
+        return BaseApplicationLike.getInstanceApplication().getResources().getDisplayMetrics().widthPixels;
     }
     /**
      * 获取屏幕高度

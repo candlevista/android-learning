@@ -1,149 +1,18 @@
 package com.example.androiddemo.application;
 
-import android.content.Intent;
-import android.database.sqlite.SQLiteDatabase;
-import android.util.Log;
+import com.tencent.tinker.loader.app.TinkerApplication;
+import com.tencent.tinker.loader.shareutil.ShareConstants;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.multidex.MultiDexApplication;
-
-import com.alibaba.android.arouter.launcher.ARouter;
-import com.baidu.location.LocationClient;
-import com.baidu.mapapi.CoordType;
-import com.baidu.mapapi.SDKInitializer;
-import com.baidu.mapapi.common.BaiduMapSDKException;
-import com.example.androiddemo.BuildConfig;
-import com.example.androiddemo.entity.DaoMaster;
-import com.example.androiddemo.entity.DaoSession;
-import com.example.androiddemo.service.DatabaseService;
-import com.example.androiddemo.util.CommonUtil;
-import com.xingin.xhssharesdk.callback.XhsShareRegisterCallback;
-import com.xingin.xhssharesdk.core.XhsShareSdk;
-import com.xingin.xhssharesdk.model.config.XhsShareGlobalConfig;
-import com.zhy.http.okhttp.OkHttpUtils;
-
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.concurrent.TimeUnit;
-
-import okhttp3.OkHttpClient;
-
-public class BaseApplication extends MultiDexApplication {
-
-    protected static BaseApplication instance;
-
-    public static BaseApplication getInstance() {
-        return instance;
-    }
-
-    @Override
-    public void onCreate() {
-        super.onCreate();
-
-        instance = this;
-
-        // 设置UncaughtExceptionHandler来捕获异常
-        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
-            @Override
-            public void uncaughtException(@NonNull Thread thread, @NonNull Throwable ex) {
-                // 保存Crash日志
-                String stackTrace = Log.getStackTraceString(ex);
-                saveCrashLog(stackTrace);
-
-                // 等待500毫秒，让日志保存完毕
-                try {
-                    Thread.sleep(500);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-
-                // 退出应用
-                System.exit(0);
-            }
-        });
-        initConfig();
-        initDataBase();
-        loadingDataToDB();
-    }
-
-    private void initConfig() {
-        if (BuildConfig.DEBUG) {           // 这两行必须写在init之前，否则这些配置在init过程中将无效
-            ARouter.openLog();     // 打印日志
-            ARouter.openDebug();   // 开启调试模式(如果在InstantRun模式下运行，必须开启调试模式！线上版本需要关闭,否则有安全风险)
-        }
-        ARouter.init(this); // 尽可能早，推荐在Application中初始化
-
-        OkHttpClient okHttpClient = new OkHttpClient.Builder()
-//                .addInterceptor(new LoggerInterceptor("TAG"))
-                .connectTimeout(10000L, TimeUnit.MILLISECONDS)
-                .readTimeout(10000L, TimeUnit.MILLISECONDS)
-                //其他配置
-                .build();
-
-        OkHttpUtils.initClient(okHttpClient);
-        // 百度地图
-        SDKInitializer.setAgreePrivacy(this, true);
-        try {
-            // 在使用 SDK 各组间之前初始化 context 信息，传入 ApplicationContext
-            SDKInitializer.initialize(this);
-            SDKInitializer.setCoordType(CoordType.BD09LL);
-        } catch (BaiduMapSDKException e) {
-
-        }
-    
-        XhsShareGlobalConfig config = new XhsShareGlobalConfig();
-        config.setEnableLog(true);
-        config.setClearCacheWhenShareComplete(true);
-        XhsShareSdk.registerApp(this, "aserbao", config, new XhsShareRegisterCallback() {
-            @Override
-            public void onSuccess() {
-
-            }
-
-            @Override
-            public void onError(int i, String s, @Nullable Exception e) {
-
-            }
-        });
-    }
-
-    private void initDataBase() {
-        DaoMaster.DevOpenHelper helper = new DaoMaster.DevOpenHelper(this, "aserbao.db");
-        SQLiteDatabase db = helper.getWritableDatabase();
-        DaoMaster daoMaster = new DaoMaster(db);
-        daoSession = daoMaster.newSession();
-    }
-
-    private void loadingDataToDB() {
-        if (!CommonUtil.isServiceWork(getApplicationContext(), "com.example.androiddemo.service.DatabaseService")) {
-            Intent intent = new Intent(getApplicationContext(), DatabaseService.class);
-            startService(intent);
-        }
-    }
-
-    private DaoSession daoSession;
-
-    public DaoSession getDaoSession() {
-        return daoSession;
-    }
-
-    // 保存Crash日志到文件
-    private void saveCrashLog(String log) {
-        try {
-            SimpleDateFormat formate = new SimpleDateFormat("yyyy.MM.dd_HH_mm_ss");
-            String today = formate.format(new Date());
-            File file = new File(getExternalFilesDir(null), today+"_crash.log");
-            BufferedWriter bw = new BufferedWriter(new FileWriter(file));
-            bw.write(log);
-            bw.flush();
-            bw.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+public class BaseApplication extends TinkerApplication {
+    public BaseApplication() {
+        super(
+                //tinkerFlags, tinker支持的类型，dex,library，还是全部都支持！
+                ShareConstants.TINKER_ENABLE_ALL,
+                //ApplicationLike的实现类，只能传递字符串
+                "com.example.androiddemo.application.BaseApplicationLike",
+                //Tinker的加载器，一般来说用默认的即可
+                "com.tencent.tinker.loader.TinkerLoader",
+                //tinkerLoadVerifyFlag, 运行加载时是否校验dex与,ib与res的Md5
+                false);
     }
 }

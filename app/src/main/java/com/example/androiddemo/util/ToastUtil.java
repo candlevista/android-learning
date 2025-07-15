@@ -13,7 +13,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.androiddemo.R;
-import com.example.androiddemo.application.BaseApplication;
+import com.example.androiddemo.application.BaseApplicationLike;
 
 /**
  * 提示工具类
@@ -125,7 +125,7 @@ public class ToastUtil {
         if (TextUtils.isEmpty(text)) {
             return;
         }
-        Context context = BaseApplication.getInstance();
+        Context context = BaseApplicationLike.getInstanceApplication();
         if (context == null) {
             return;
         }
@@ -141,7 +141,7 @@ public class ToastUtil {
         if (TextUtils.isEmpty(text)) {
             return;
         }
-        Context context = BaseApplication.getInstance();
+        Context context = BaseApplicationLike.getInstanceApplication();
         if (context == null) {
             return;
         }
@@ -157,7 +157,7 @@ public class ToastUtil {
         if (TextUtils.isEmpty(text)) {
             return;
         }
-        Context context = BaseApplication.getInstance();
+        Context context = BaseApplicationLike.getInstanceApplication();
         if (context == null) {
             return;
         }
@@ -168,7 +168,7 @@ public class ToastUtil {
         if (TextUtils.isEmpty(text)) {
             return;
         }
-        Context context = BaseApplication.getInstance();
+        Context context = BaseApplicationLike.getInstanceApplication();
         if (context == null) {
             return;
         }
