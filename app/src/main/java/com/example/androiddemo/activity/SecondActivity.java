@@ -4,7 +4,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.app.ActivityManager;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.Looper;
+import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
@@ -24,14 +29,21 @@ import java.util.List;
 public class SecondActivity extends AppCompatActivity {
 
     private RecyclerView tableV;
+    // 内存泄漏测试
+    private Handler mHanler;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_second);
         initSubviews();
-
-
+        mHanler = new Handler(Looper.getMainLooper());
+        mHanler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                Log.i("SecondActivity", SecondActivity.this + "");
+            }
+        }, 50000);
     }
 
     void initSubviews() {
@@ -41,15 +53,7 @@ public class SecondActivity extends AppCompatActivity {
         SecondTableAdapter adapter = new SecondTableAdapter(datas, new SecondTableAdapter.ItemClickListener() {
             @Override
             public void onClickItem(View view, int position) {
-                switch (position) {
-                    case 0:
-                        ARouter.getInstance().build(PathConstant.FORM).navigation();
-                        break;
-                    default:
-                        ARouter.getInstance().build(PathConstant.LIST).navigation();
-                        break;
-                }
-                Toast.makeText(SecondActivity.this, "点击"+position, Toast.LENGTH_SHORT).show();
+                Toast.makeText(SecondActivity.this, "点击" + position, Toast.LENGTH_SHORT).show();
             }
         });
 
