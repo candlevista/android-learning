@@ -1,18 +1,13 @@
 package com.example.androiddemo.service;
 
-import android.app.Application;
 import android.content.Intent;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.JobIntentService;
 
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
-import com.alibaba.fastjson.JSONPObject;
-import com.example.androiddemo.activity.BaseApplication;
+import com.example.androiddemo.application.BaseApplicationLike;
 import com.example.androiddemo.entity.PlaceEntity;
 import com.example.androiddemo.entity.PlaceEntityDao;
 import com.example.androiddemo.entity.StationEntityDao;
@@ -22,7 +17,6 @@ import com.zhy.http.okhttp.OkHttpUtils;
 import com.zhy.http.okhttp.callback.StringCallback;
 
 import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.List;
@@ -53,7 +47,7 @@ public class DatabaseService extends JobIntentService {
             }
             String jsonStr = builder.toString();
             List<PlaceEntity> placeEntityList = JSON.parseArray(jsonStr, PlaceEntity.class);
-            PlaceEntityDao placeEntityDao = BaseApplication.getInstance().getDaoSession().getPlaceEntityDao();
+            PlaceEntityDao placeEntityDao = BaseApplicationLike.getInstance().getDaoSession().getPlaceEntityDao();
             placeEntityDao.insertOrReplaceInTx(placeEntityList);
         } catch (Exception e) {
             e.printStackTrace();
@@ -72,12 +66,12 @@ public class DatabaseService extends JobIntentService {
             public void onResponse(String response, int id) {
                 try {
                     List<SubwayEntity> array = JSON.parseArray(response, SubwayEntity.class);
-                    SubwayEntityDao dao = BaseApplication.getInstance().getDaoSession().getSubwayEntityDao();
+                    SubwayEntityDao dao = BaseApplicationLike.getInstance().getDaoSession().getSubwayEntityDao();
                     dao.insertOrReplaceInTx(array);
 
                     for (int i = 0; i < array.size(); i++) {
                         SubwayEntity subway = array.get(i);
-                        StationEntityDao stationEntityDao = BaseApplication.getInstance().getDaoSession().getStationEntityDao();
+                        StationEntityDao stationEntityDao = BaseApplicationLike.getInstance().getDaoSession().getStationEntityDao();
                         stationEntityDao.insertOrReplaceInTx(subway.getStation());
                     }
                 } catch (Exception e) {

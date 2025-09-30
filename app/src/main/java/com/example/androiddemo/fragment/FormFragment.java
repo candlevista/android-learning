@@ -1,6 +1,8 @@
 package com.example.androiddemo.fragment;
 
 import android.Manifest;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
@@ -12,6 +14,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.GridView;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -40,6 +43,8 @@ public class FormFragment extends Fragment {
     private static final int ASK_PERM = 100;
 
     RelativeLayout rootView;
+
+    ImageView leftBtn;
 
     TextView navTitle;
     // 问题
@@ -77,6 +82,7 @@ public class FormFragment extends Fragment {
     }
 
     private void initBind() {
+        leftBtn = rootView.findViewById(R.id.left_btn);
         navTitle = rootView.findViewById(R.id.tv_nav_title);
         wtTextV = rootView.findViewById(R.id.tv_fklx_wt);
         jyTextV = rootView.findViewById(R.id.tv_fklx_jy);
@@ -84,6 +90,7 @@ public class FormFragment extends Fragment {
         wzmsCount = rootView.findViewById(R.id.tv_wzms_count);
         scfjView = rootView.findViewById(R.id.gv_scfj_content);
 
+        leftBtn.setVisibility(View.GONE);
         navTitle.setText("表单");
         wtTextV.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -143,9 +150,20 @@ public class FormFragment extends Fragment {
 
             @Override
             public void addItemListener() {
-                takePicture();
-//                String[] ddd = {"image/*", "video/*"};
-//                chooseFileLauncher.launch(ddd);
+                String[] item = {"拍照", "相册"};
+                AlertDialog.Builder alert = new AlertDialog.Builder(getContext());
+                alert.setItems(item, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialogInterface, int i) {
+                        if (i == 0) {
+                            takePicture();
+                        } else {
+                            String[] ddd = {"image/*", "video/*"};
+                            chooseFileLauncher.launch(ddd);
+                        }
+                    }
+                });
+                alert.show();
             }
 
             @Override
@@ -173,11 +191,13 @@ public class FormFragment extends Fragment {
         chooseFileLauncher = registerForActivityResult(new ActivityResultContracts.OpenDocument(), new ActivityResultCallback<Uri>() {
             @Override
             public void onActivityResult(Uri result) {
-                UploadFileEntity entity = new UploadFileEntity();
-                entity.uri = result;
-                entity.type = UploadFileEntity.FileType.UploadFileTypeImage;
-                adapter.addData(entity);
-                adapter.notifyDataSetChanged();
+                if (result != null) {
+                    UploadFileEntity entity = new UploadFileEntity();
+                    entity.uri = result;
+                    entity.type = UploadFileEntity.FileType.UploadFileTypeImage;
+                    adapter.addData(entity);
+                    adapter.notifyDataSetChanged();
+                }
             }
         });
     }

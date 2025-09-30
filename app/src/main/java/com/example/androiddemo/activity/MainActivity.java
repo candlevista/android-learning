@@ -11,6 +11,7 @@ import androidx.fragment.app.FragmentTransaction;
 import com.example.androiddemo.R;
 import com.example.androiddemo.fragment.FormFragment;
 import com.example.androiddemo.fragment.HouseListFragment;
+import com.example.androiddemo.fragment.ToolFragment;
 import com.example.androiddemo.fragment.UserCenterFragment;
 import com.example.androiddemo.view.FootButtonView;
 
@@ -26,11 +27,15 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     UserCenterFragment mUserFragment;
 
+    ToolFragment mToolFragment;
+
     FootButtonView mHouseListFoot;
 
     FootButtonView mFormFoot;
 
     FootButtonView mUserFoot;
+
+    FootButtonView mTool;
 
     Integer selecedIndex = -1;
 
@@ -47,6 +52,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         mFormFoot.setOnClickListener(this);
         mUserFoot = findViewById(R.id.fbv_user);
         mUserFoot.setOnClickListener(this);
+        mTool = findViewById(R.id.fbv_tool);
+        mTool.setOnClickListener(this);
 
         changeIndex(0);
     }
@@ -64,6 +71,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             }
             if (mUserFragment != null) {
                 transaction.hide(mUserFragment);
+            }
+            if (mToolFragment != null) {
+                transaction.hide(mToolFragment);
             }
         }
     }
@@ -83,6 +93,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 mHouseListFoot.setChecked(true);
                 mFormFoot.setChecked(false);
                 mUserFoot.setChecked(false);
+                mTool.setChecked(false);
             }
             break;
             case 1: {
@@ -94,6 +105,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 mHouseListFoot.setChecked(false);
                 mFormFoot.setChecked(true);
                 mUserFoot.setChecked(false);
+                mTool.setChecked(false);
             }
             break;
             case 2: {
@@ -105,6 +117,19 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 mHouseListFoot.setChecked(false);
                 mFormFoot.setChecked(false);
                 mUserFoot.setChecked(true);
+                mTool.setChecked(false);
+            }
+            break;
+            case 3: {
+                if (mToolFragment == null) {
+                    mToolFragment = new ToolFragment();
+                    transaction.add(R.id.fl_content, mToolFragment);
+                }
+                transaction.show(mToolFragment);
+                mHouseListFoot.setChecked(false);
+                mFormFoot.setChecked(false);
+                mUserFoot.setChecked(false);
+                mTool.setChecked(true);
             }
             break;
             default:
@@ -126,6 +151,10 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             break;
             case R.id.fbv_user: {
                 changeIndex(2);
+            }
+            break;
+            case R.id.fbv_tool: {
+                changeIndex(3);
             }
             break;
             default:
